@@ -1,0 +1,50 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js & TypeScript build artifacts
+/.next/
+/out/
+/dist/
+/build/
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# Hosting & test outputs
+/.vercel
+/coverage
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*service-account*.json
+
+# Backups & database dumps
+*.sql
+*.bak
+*.zip
+
+# AI agent tooling, exports & raw source docs
+/.agents/
+/design-system/
+/exports/
+/files/
+
+# OS & IDE clutter
+.DS_Store
+Thumbs.db
+/.vscode/
+/.idea/
+*.swp

@@ -1,0 +1,77 @@
+import type { Metadata } from "next";
+import { Lexend, Newsreader, Source_Sans_3 } from "next/font/google";
+import "./globals.css";
+import { ThemeProvider } from "@/components/ThemeProvider";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { siteConfig } from "@/data/site";
+
+const lexend = Lexend({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-lexend",
+  display: "swap",
+});
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-newsreader",
+  display: "swap",
+});
+
+const sourceSans = Source_Sans_3({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-body",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: {
+    default: `${siteConfig.name} — ${siteConfig.tagline} | Dubai, UAE`,
+    template: `%s | ${siteConfig.name}`,
+  },
+  description: siteConfig.positioning,
+  metadataBase: new URL(siteConfig.url),
+  openGraph: {
+    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    description: siteConfig.positioning,
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    locale: "en_AE",
+    type: "website",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      data-theme="ice-coral"
+      className={`${lexend.variable} ${newsreader.variable} ${sourceSans.variable}`}
+    >
+      <body className="min-h-screen flex flex-col bg-[var(--t-page-bg)] text-[var(--t-ink)]">
+        <ThemeProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[var(--t-dark-band)] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
+          >
+            Skip to main content
+          </a>
+          <Navbar />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+          <WhatsAppFloat />
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}
