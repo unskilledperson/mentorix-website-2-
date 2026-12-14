@@ -4,8 +4,13 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import type { HTMLAttributes, MouseEvent, KeyboardEvent } from "react";
-import { ArrowRight } from "lucide-react";
+import type {
+  HTMLAttributes,
+  MouseEvent,
+  KeyboardEvent,
+  PointerEvent as ReactPointerEvent,
+} from "react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface CarouselItem {
@@ -49,10 +54,14 @@ export function CalendlyCarousel({
   const animationFrameRef = useRef<number | null>(null);
   const lastTimeRef = useRef<number | null>(null);
   const elapsedRef = useRef<number>(0);
+  const pointerStartRef = useRef<{ x: number; y: number; time: number } | null>(null);
+  const dragMovedRef = useRef<boolean>(false);
 
   const [page, setPage] = useState<number>(0);
   const [progress, setProgress] = useState<number>(0);
   const [isHovered, setIsHovered] = useState<boolean>(false);
+  const [isDragging, setIsDragging] = useState<boolean>(false);
+  const [dragOffset, setDragOffset] = useState<number>(0);
   const [tier, setTier] = useState<ScreenTier>("desktop");
   const [viewportWidth, setViewportWidth] = useState<number>(1200);
 
@@ -82,7 +91,7 @@ export function CalendlyCarousel({
   }, []);
 
   useEffect(() => {
-    if (pauseOnHover && isHovered) {
+    if ((pauseOnHover && isHovered) || isDragging) {
       lastTimeRef.current = null;
       return;
     }
@@ -116,7 +125,7 @@ export function CalendlyCarousel({
       }
       lastTimeRef.current = null;
     };
-  }, [page, pauseOnHover, isHovered, autoPlayInterval]);
+  }, [page, pauseOnHover, isHovered, isDragging, autoPlayInterval]);
 
   const handlePrev = useCallback(() => {
     elapsedRef.current = 0;
@@ -153,6 +162,10 @@ export function CalendlyCarousel({
   };
 
   const handleSelectCard = (event: MouseEvent<HTMLDivElement>) => {
+    if (dragMovedRef.current) {
+      dragMovedRef.current = false;
+      return;
+    }
     const offsetStr = event.currentTarget.dataset.offset;
 
     if (offsetStr !== undefined) {
@@ -165,6 +178,77 @@ export function CalendlyCarousel({
         setPage((curr) => curr + offset);
       }
     }
+  };
+
+  const finishDrag = useCallback(
+    (clientX: number) => {
+      const start = pointerStartRef.current;
+      if (!start) return;
+
+      const dx = clientX - start.x;
+      const dt = Math.max(1, performance.now() - start.time);
+      const velocity = Math.abs(dx) / dt;
+
+      if (
+        dragMovedRef.current &&
+        (Math.abs(dx) >= 45 || (Math.abs(dx) >= 24 && velocity > 0.35))
+      ) {
+        if (dx < 0) {
+          handleNext();
+        } else {
+          handlePrev();
+        }
+      }
+
+      pointerStartRef.current = null;
+      setIsDragging(false);
+      setDragOffset(0);
+    },
+    [handleNext, handlePrev]
+  );
+
+  useEffect(() => {
+    if (!isDragging) return;
+
+    const onWindowPointerMove = (e: globalThis.PointerEvent) => {
+      const start = pointerStartRef.current;
+      if (!start) return;
+      const dx = e.clientX - start.x;
+      const dy = e.clientY - start.y;
+
+      if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+        dragMovedRef.current = true;
+        setDragOffset(Math.max(-95, Math.min(95, dx * 0.45)));
+      }
+    };
+
+    const onWindowPointerUp = (e: globalThis.PointerEvent) => {
+      finishDrag(e.clientX);
+    };
+
+    window.addEventListener("pointermove", onWindowPointerMove);
+    window.addEventListener("pointerup", onWindowPointerUp);
+    window.addEventListener("pointercancel", onWindowPointerUp);
+
+    return () => {
+      window.removeEventListener("pointermove", onWindowPointerMove);
+      window.removeEventListener("pointerup", onWindowPointerUp);
+      window.removeEventListener("pointercancel", onWindowPointerUp);
+    };
+  }, [isDragging, finishDrag]);
+
+  const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    const target = event.target as HTMLElement | null;
+    if (target?.closest("a, button, input, select, textarea")) return;
+
+    dragMovedRef.current = false;
+    pointerStartRef.current = {
+      x: event.clientX,
+      y: event.clientY,
+      time: performance.now(),
+    };
+    setIsDragging(true);
   };
 
   const handleMouseEnter = () => {
@@ -209,8 +293,15 @@ export function CalendlyCarousel({
         id="carousel-view-panel"
         role="tabpanel"
         aria-live="polite"
-        className="relative w-full flex items-center justify-center"
-        style={{ height: activeDimensions.height }}
+        onPointerDown={handlePointerDown}
+        className="relative w-full flex items-center justify-center touch-pan-y cursor-grab active:cursor-grabbing"
+        style={{
+          height: activeDimensions.height,
+          transform: `translate3d(${dragOffset}px, 0, 0)`,
+          transition: isDragging
+            ? "none"
+            : "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
+        }}
       >
         {VISIBLE_OFFSETS.map((offset) => {
           const virtualIndex = page + offset;
@@ -634,45 +725,65 @@ export function CalendlyCarousel({
         })}
       </div>
 
-      <div
-        role="tablist"
-        aria-label="Trending courses"
-        className="flex flex-wrap items-center justify-center gap-1.5 mt-5 px-4"
-      >
-        {items.map((item, idx) => {
-          const isSelected = idx === activeIndex;
+      <div className="mt-5 flex flex-wrap items-center justify-center gap-3 px-4">
+        <button
+          type="button"
+          onClick={handlePrev}
+          aria-label="Previous course"
+          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:border-[var(--t-accent)] hover:bg-white/20"
+        >
+          <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+        </button>
 
-          return (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              data-index={idx}
-              id={`carousel-tab-${idx}`}
-              aria-controls="carousel-view-panel"
-              onClick={handleSelectTab}
-              aria-selected={isSelected}
-              aria-label={`Course ${idx + 1}: ${item.stat}`}
-              tabIndex={isSelected ? 0 : -1}
-              className={cn(
-                "h-[8px] rounded-[3px] overflow-hidden border-0 p-0 cursor-pointer transition-[width] duration-300 ease-out outline-none focus-visible:ring-2 focus-visible:ring-[#69BAF7]",
-                isSelected
-                  ? "w-[72px] sm:w-[80px] bg-white/25"
-                  : "w-[8px] bg-white/30 hover:bg-white/55"
-              )}
-            >
-              {isSelected && (
-                <div
-                  className="h-full rounded-[3px] bg-[var(--t-accent)]"
-                  style={{
-                    transformOrigin: "0% 50%",
-                    transform: `scaleX(${progress / 100})`,
-                  }}
-                />
-              )}
-            </button>
-          );
-        })}
+        <div
+          role="tablist"
+          aria-label="Trending courses"
+          className="flex flex-wrap items-center justify-center gap-1.5"
+        >
+          {items.map((item, idx) => {
+            const isSelected = idx === activeIndex;
+
+            return (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                data-index={idx}
+                id={`carousel-tab-${idx}`}
+                aria-controls="carousel-view-panel"
+                onClick={handleSelectTab}
+                aria-selected={isSelected}
+                aria-label={`Course ${idx + 1}: ${item.stat}`}
+                tabIndex={isSelected ? 0 : -1}
+                className={cn(
+                  "h-[8px] rounded-[3px] overflow-hidden border-0 p-0 cursor-pointer transition-[width] duration-300 ease-out outline-none focus-visible:ring-2 focus-visible:ring-[#69BAF7]",
+                  isSelected
+                    ? "w-[72px] sm:w-[80px] bg-white/25"
+                    : "w-[8px] bg-white/30 hover:bg-white/55"
+                )}
+              >
+                {isSelected && (
+                  <div
+                    className="h-full rounded-[3px] bg-[var(--t-accent)]"
+                    style={{
+                      transformOrigin: "0% 50%",
+                      transform: `scaleX(${progress / 100})`,
+                    }}
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          onClick={handleNext}
+          aria-label="Next course"
+          className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:border-[var(--t-accent)] hover:bg-white/20"
+        >
+          <ChevronRight className="h-4 w-4" aria-hidden="true" />
+        </button>
       </div>
     </div>
   );
