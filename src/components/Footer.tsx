@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mail, MapPin, Phone, Clock, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { serviceDivisions } from "@/data/services";
+import { SocialLinks } from "@/components/SocialLinks";
 
 export function Footer() {
   return (
@@ -26,8 +27,14 @@ export function Footer() {
               {siteConfig.positioning}. Guiding working professionals, families, and
               organisations across Dubai and the UAE.
             </p>
-            <div className="mt-6 inline-flex items-center rounded-full border border-white/20 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-[#B8D5E6]">
+            <div className="mt-5 inline-flex items-center rounded-full border border-white/20 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-[#B8D5E6]">
               “{siteConfig.coreBelief}”
+            </div>
+            <div className="mt-6">
+              <p className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-[#B8D5E6]">
+                Follow &amp; Connect
+              </p>
+              <SocialLinks size="md" tone="footer" />
             </div>
           </div>
 

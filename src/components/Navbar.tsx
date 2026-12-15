@@ -8,6 +8,7 @@ import {
   Menu,
   X,
   Phone,
+  Mail,
   ArrowUpRight,
   ChevronDown,
   ArrowRight,
@@ -16,18 +17,15 @@ import {
 import { siteConfig } from "@/data/site";
 import { serviceDivisions } from "@/data/services";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
-import { useMentorixTheme } from "@/components/ThemeProvider";
+import { SocialLinks } from "@/components/SocialLinks";
 
 export function Navbar() {
   const pathname = usePathname();
-  const { theme } = useMentorixTheme();
   const prefersReduced = useReducedMotion();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(true);
   const dropdownRef = useRef<HTMLDivElement>(null);
-
-  const isDarkNav = theme === "midnight-coral";
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -63,51 +61,44 @@ export function Navbar() {
   }, []);
 
   return (
-    <header
-      className="sticky top-0 z-40 border-b border-[var(--t-border)] backdrop-blur-md transition-colors"
-      style={{ backgroundColor: "var(--t-nav-bg)" }}
-    >
-      {/* Top utility strip */}
-      <div className="hidden border-b border-[var(--t-border)]/70 bg-[var(--t-surface-soft)] text-xs text-[var(--t-muted)] md:block">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2">
-          <p className="font-medium">
-            {siteConfig.address} · {siteConfig.workingHours}
-          </p>
-          <div className="flex items-center gap-5">
+    <header className="sticky top-0 z-40 border-b border-white/15 bg-[#0F1E3C] text-white shadow-md">
+      {/* Top utility strip: Contact Phone + Email on left, Social Media Icons on right (no address/time) */}
+      <div className="border-b border-white/10 bg-[#0A152B]">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+          <div className="flex flex-wrap items-center gap-4 text-xs sm:gap-6 sm:text-sm">
             <a
               href={siteConfig.phoneHref}
-              className="inline-flex items-center gap-1.5 font-semibold text-[var(--t-ink)] transition-colors hover:text-[var(--t-accent-text)]"
+              className="inline-flex items-center gap-1.5 font-semibold text-white transition-colors hover:text-[#B8D5E6]"
             >
-              <Phone className="h-3.5 w-3.5 text-[var(--t-accent-text)]" aria-hidden="true" />
+              <Phone className="h-3.5 w-3.5 text-[#E8544A]" aria-hidden="true" />
               {siteConfig.phone}
             </a>
             <a
               href={`mailto:${siteConfig.email}`}
-              className="font-medium text-[var(--t-accent-text)] hover:underline"
+              className="inline-flex items-center gap-1.5 font-medium text-[#DCE8F5] transition-colors hover:text-white hover:underline"
             >
+              <Mail className="h-3.5 w-3.5 text-[#B8D5E6]" aria-hidden="true" />
               {siteConfig.email}
             </a>
           </div>
+
+          <SocialLinks size="sm" tone="dark-header" className="hidden sm:flex" />
         </div>
       </div>
 
-      {/* Main nav bar */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      {/* Main nav bar (slightly taller box size) */}
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6 sm:py-[18px]">
         <Link
           href="/"
-          className="flex shrink-0 items-center rounded-lg py-1 pr-2 transition-opacity hover:opacity-85"
+          className="flex shrink-0 items-center rounded-lg py-1 pr-2 transition-opacity hover:opacity-90"
           aria-label="Mentorix Institute Home"
         >
           <img
-            src={
-              isDarkNav
-                ? "/images/mentorix-logo-light.png"
-                : "/images/mentorix-logo-transparent.png"
-            }
+            src="/images/mentorix-logo-light.png"
             alt="Mentorix Institute"
-            width={200}
-            height={45}
-            className="h-9 w-auto object-contain sm:h-11"
+            width={220}
+            height={50}
+            className="h-10 w-auto object-contain sm:h-12"
           />
         </Link>
 
@@ -130,10 +121,10 @@ export function Navbar() {
                     aria-expanded={servicesOpen}
                     aria-haspopup="true"
                     onClick={() => setServicesOpen((prev) => !prev)}
-                    className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
+                    className={`inline-flex min-h-[46px] cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
                       active || servicesOpen
-                        ? "bg-[var(--t-card)] text-[var(--t-accent-text)] ring-1 ring-[var(--t-border)]"
-                        : "text-[var(--t-ink)] hover:bg-[var(--t-card)]/80 hover:text-[var(--t-accent-text)]"
+                        ? "bg-white/15 text-white ring-1 ring-white/25"
+                        : "text-[#DCE8F5] hover:bg-white/10 hover:text-white"
                     }`}
                   >
                     <span>Services</span>
@@ -152,7 +143,7 @@ export function Navbar() {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={prefersReduced ? undefined : { opacity: 0, y: 6, scale: 0.98 }}
                         transition={{ duration: 0.18, ease: "easeOut" }}
-                        className="absolute left-0 top-full z-50 mt-2 w-[460px] rounded-2xl border border-[var(--t-border)] bg-[var(--t-card)] p-3 shadow-xl"
+                        className="absolute left-0 top-full z-50 mt-2 w-[460px] rounded-2xl border border-[var(--t-border)] bg-[var(--t-card)] p-3 text-[var(--t-ink)] shadow-xl"
                       >
                         <div className="mb-2 flex items-center justify-between px-2.5 pt-1">
                           <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--t-accent-text)]">
@@ -192,7 +183,7 @@ export function Navbar() {
                                         </span>
                                       )}
                                     </div>
-                                    <p className="mt-0.5 text-xs text-[var(--t-muted)] line-clamp-1">
+                                    <p className="mt-0.5 line-clamp-1 text-xs text-[var(--t-muted)]">
                                       {div.focus}
                                     </p>
                                   </div>
@@ -216,10 +207,10 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`inline-flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
+                className={`inline-flex min-h-[46px] items-center rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
                   active
-                    ? "bg-[var(--t-card)] text-[var(--t-accent-text)] ring-1 ring-[var(--t-border)]"
-                    : "text-[var(--t-ink)] hover:bg-[var(--t-card)]/80 hover:text-[var(--t-accent-text)]"
+                    ? "bg-white/15 text-white ring-1 ring-white/25"
+                    : "text-[#DCE8F5] hover:bg-white/10 hover:text-white"
                 }`}
               >
                 {link.label}
@@ -229,10 +220,10 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-2.5 lg:flex">
-          <ThemeSwitcher />
+          <ThemeSwitcher onDark />
           <Link
             href="/contact#enquiry-form"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--t-accent)] px-5 py-2.5 text-sm font-semibold text-[var(--t-accent-fg)] shadow-sm transition-colors hover:bg-[var(--t-accent-hover)]"
+            className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[var(--t-accent)] px-5 py-2.5 text-sm font-semibold text-[var(--t-accent-fg)] shadow-sm transition-colors hover:bg-[var(--t-accent-hover)]"
           >
             Let&apos;s Collaborate
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -241,14 +232,14 @@ export function Navbar() {
 
         {/* Mobile Theme Switcher + Hamburger */}
         <div className="flex items-center gap-2 lg:hidden">
-          <ThemeSwitcher compact />
+          <ThemeSwitcher compact onDark />
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-xl border border-[var(--t-border)] bg-[var(--t-card)] text-[var(--t-ink)] transition-colors hover:border-[var(--t-accent)]"
+            className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-xl border border-white/25 bg-white/10 text-white transition-colors hover:border-[#69BAF7]"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -264,22 +255,22 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={prefersReduced ? undefined : { opacity: 0, height: 0 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
-            className="overflow-hidden border-t border-[var(--t-border)] bg-[var(--t-card)] lg:hidden"
+            className="overflow-hidden border-t border-white/15 bg-[#0F1E3C] text-white lg:hidden"
           >
-            <div className="max-h-[calc(100vh-80px)] overflow-y-auto px-4 pb-6 pt-3 shadow-lg">
+            <div className="max-h-[calc(100vh-96px)] overflow-y-auto px-4 pb-6 pt-3 shadow-lg">
               <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
                 {siteConfig.navLinks.map((link) => {
                   const active = isActive(link.href);
 
                   if (link.href === "/services") {
                     return (
-                      <div key={link.href} className="rounded-xl bg-[var(--t-surface-soft)]">
+                      <div key={link.href} className="rounded-xl bg-white/5">
                         <div className="flex items-center justify-between">
                           <Link
                             href="/services"
                             onClick={() => setMobileOpen(false)}
                             className={`flex min-h-[46px] flex-1 items-center rounded-l-xl px-4 py-2.5 text-base font-semibold ${
-                              active ? "text-[var(--t-accent-text)]" : "text-[var(--t-ink)]"
+                              active ? "text-[#69BAF7]" : "text-white"
                             }`}
                           >
                             Services (All Divisions)
@@ -289,7 +280,7 @@ export function Navbar() {
                             aria-expanded={mobileServicesOpen}
                             aria-label="Toggle services division list"
                             onClick={() => setMobileServicesOpen((prev) => !prev)}
-                            className="inline-flex min-h-[46px] min-w-[46px] cursor-pointer items-center justify-center text-[var(--t-ink)]"
+                            className="inline-flex min-h-[46px] min-w-[46px] cursor-pointer items-center justify-center text-white"
                           >
                             <ChevronDown
                               className={`h-5 w-5 transition-transform duration-200 ${
@@ -314,9 +305,9 @@ export function Navbar() {
                                   <Link
                                     href={`/services/${div.slug}`}
                                     onClick={() => setMobileOpen(false)}
-                                    className="flex min-h-[44px] items-center gap-2.5 rounded-lg bg-[var(--t-card)] px-3 py-2 text-sm font-medium text-[var(--t-ink)] ring-1 ring-[var(--t-border)]"
+                                    className="flex min-h-[44px] items-center gap-2.5 rounded-lg bg-[#16294F] px-3 py-2 text-sm font-medium text-white ring-1 ring-white/15"
                                   >
-                                    <span className="font-mono text-xs font-bold text-[var(--t-accent-text)]">
+                                    <span className="font-mono text-xs font-bold text-[#69BAF7]">
                                       {div.number}
                                     </span>
                                     <span className="truncate">{div.title}</span>
@@ -337,8 +328,8 @@ export function Navbar() {
                       onClick={() => setMobileOpen(false)}
                       className={`flex min-h-[46px] items-center rounded-xl px-4 py-2.5 text-base font-semibold transition-colors ${
                         active
-                          ? "bg-[var(--t-surface-soft)] text-[var(--t-accent-text)]"
-                          : "text-[var(--t-ink)] hover:bg-[var(--t-surface-soft)]"
+                          ? "bg-white/15 text-white"
+                          : "text-[#DCE8F5] hover:bg-white/10 hover:text-white"
                       }`}
                     >
                       {link.label}
@@ -347,7 +338,8 @@ export function Navbar() {
                 })}
               </nav>
 
-              <div className="mt-4 flex flex-col gap-2.5 border-t border-[var(--t-border)] pt-4">
+              <div className="mt-4 flex flex-col gap-3 border-t border-white/15 pt-4">
+                <SocialLinks size="sm" tone="dark-header" />
                 <Link
                   href="/contact#enquiry-form"
                   onClick={() => setMobileOpen(false)}
@@ -358,9 +350,9 @@ export function Navbar() {
                 </Link>
                 <a
                   href={siteConfig.phoneHref}
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[var(--t-border)] bg-[var(--t-surface-soft)] px-4 py-2.5 text-sm font-semibold text-[var(--t-ink)]"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white"
                 >
-                  <Phone className="h-4 w-4 text-[var(--t-accent-text)]" aria-hidden="true" />
+                  <Phone className="h-4 w-4 text-[#E8544A]" aria-hidden="true" />
                   Call {siteConfig.phone}
                 </a>
               </div>

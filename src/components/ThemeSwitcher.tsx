@@ -6,7 +6,13 @@ import { Check, Palette } from "lucide-react";
 import { THEME_OPTIONS, type ThemeId } from "@/lib/themes";
 import { useMentorixTheme } from "@/components/ThemeProvider";
 
-export function ThemeSwitcher({ compact = false }: { compact?: boolean }) {
+export function ThemeSwitcher({
+  compact = false,
+  onDark = false,
+}: {
+  compact?: boolean;
+  onDark?: boolean;
+}) {
   const { theme, setTheme } = useMentorixTheme();
   const [open, setOpen] = useState(false);
   const prefersReduced = useReducedMotion();
@@ -45,9 +51,16 @@ export function ThemeSwitcher({ compact = false }: { compact?: boolean }) {
         aria-expanded={open}
         aria-haspopup="true"
         aria-label={`Change website colour theme (current: ${current.name})`}
-        className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border border-[var(--t-border)] bg-[var(--t-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--t-ink)] shadow-xs transition-colors hover:border-[var(--t-accent)]"
+        className={`inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold shadow-xs transition-colors ${
+          onDark
+            ? "border-white/25 bg-white/10 text-white hover:border-[#69BAF7] hover:bg-white/15"
+            : "border-[var(--t-border)] bg-[var(--t-surface)] text-[var(--t-ink)] hover:border-[var(--t-accent)]"
+        }`}
       >
-        <Palette className="h-3.5 w-3.5 text-[var(--t-accent-text)]" aria-hidden="true" />
+        <Palette
+          className={`h-3.5 w-3.5 ${onDark ? "text-[#B8D5E6]" : "text-[var(--t-accent-text)]"}`}
+          aria-hidden="true"
+        />
         <span className="flex items-center gap-1" aria-hidden="true">
           <span
             className="h-3 w-3 rounded-full ring-1 ring-black/15"

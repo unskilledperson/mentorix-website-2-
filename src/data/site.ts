@@ -11,7 +11,45 @@ export const siteConfig = {
   phoneHref: "tel:+971504352021",
   whatsappNumber: "971504352021",
   whatsappHref:
-    "https://wa.me/971504352021?text=Hello%20Mentorix%20Institute%2C%20I%20would%20like%20to%20enquire%20about%20your%20programmes.",
+    "https://api.whatsapp.com/send/?phone=971504352021&text&type=phone_number&app_absent=0",
+  socialLinks: [
+    {
+      id: "instagram",
+      label: "Instagram",
+      href: "",
+      title: "Instagram — link coming soon",
+    },
+    {
+      id: "facebook",
+      label: "Facebook",
+      href: "https://www.facebook.com/mentorixInstitute",
+      title: "Mentorix Institute on Facebook",
+    },
+    {
+      id: "x",
+      label: "X",
+      href: "https://x.com/mentorixInstitu",
+      title: "Mentorix Institute on X",
+    },
+    {
+      id: "youtube",
+      label: "YouTube",
+      href: "https://www.youtube.com/@mentorixInstitute",
+      title: "Mentorix Institute on YouTube",
+    },
+    {
+      id: "pinterest",
+      label: "Pinterest",
+      href: "https://in.pinterest.com/mentorixinstitution/",
+      title: "Mentorix Institute on Pinterest",
+    },
+    {
+      id: "whatsapp",
+      label: "WhatsApp",
+      href: "https://api.whatsapp.com/send/?phone=971504352021&text&type=phone_number&app_absent=0",
+      title: "Chat with Mentorix Institute on WhatsApp",
+    },
+  ],
   address: "Office No. 102, Block No. 1, Office Land Building, Al Karama, Dubai, UAE",
   shortAddress: "Al Karama, Dubai, UAE",
   workingHours: "Monday – Saturday, 9:00 AM – 6:00 PM GST",
