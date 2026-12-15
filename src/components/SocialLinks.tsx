@@ -8,6 +8,15 @@ type SocialId =
   | "pinterest"
   | "whatsapp";
 
+const BRAND_CLASS_MAP: Record<SocialId, string> = {
+  instagram: "ig",
+  facebook: "fb",
+  x: "x",
+  youtube: "yt",
+  pinterest: "pin",
+  whatsapp: "wa",
+};
+
 function SocialBrandIcon({ id, className }: { id: SocialId; className?: string }) {
   switch (id) {
     case "instagram":
@@ -54,26 +63,30 @@ function SocialBrandIcon({ id, className }: { id: SocialId; className?: string }
 interface SocialLinksProps {
   size?: "sm" | "md";
   tone?: "dark-header" | "footer" | "light";
+  divided?: boolean;
   className?: string;
 }
 
 export function SocialLinks({
   size = "md",
   tone = "footer",
+  divided = false,
   className = "",
 }: SocialLinksProps) {
-  const boxSize = size === "sm" ? "h-8 w-8" : "h-10 w-10";
-  const iconSize = size === "sm" ? "h-4 w-4" : "h-[18px] w-[18px]";
-
-  const toneClass =
-    tone === "light"
-      ? "border border-[var(--t-border)] bg-[var(--t-surface-soft)] text-[var(--t-ink)] hover:border-[var(--t-accent)] hover:text-[var(--t-accent-text)]"
-      : "border border-white/15 bg-white/10 text-[#DCE8F5] hover:border-[#69BAF7] hover:bg-white/20 hover:text-white";
+  const sizeModifier = size === "md" ? "top-bar-social-link--md" : "";
+  const toneModifier = tone === "light" ? "top-bar-social-link--light" : "";
+  const iconSize = size === "sm" ? "h-3.5 w-3.5" : "h-[17px] w-[17px]";
 
   return (
-    <div className={`flex flex-wrap items-center gap-2 ${className}`}>
+    <div
+      className={`top-bar-socials ${divided ? "top-bar-socials--divided" : ""} ${
+        size === "md" ? "gap-2" : ""
+      } ${className}`}
+    >
       {siteConfig.socialLinks.map((item) => {
         const id = item.id as SocialId;
+        const brandClass = BRAND_CLASS_MAP[id];
+        const tileClass = `top-bar-social-link ${brandClass} ${sizeModifier} ${toneModifier}`.trim();
 
         if (!item.href) {
           return (
@@ -81,7 +94,7 @@ export function SocialLinks({
               key={item.id}
               title={item.title}
               aria-label={item.title}
-              className={`inline-flex ${boxSize} items-center justify-center rounded-full opacity-75 ${toneClass}`}
+              className={`${tileClass} cursor-default opacity-80`}
             >
               <SocialBrandIcon id={id} className={iconSize} />
             </span>
@@ -96,7 +109,7 @@ export function SocialLinks({
             rel="noopener noreferrer"
             aria-label={item.title}
             title={item.title}
-            className={`inline-flex ${boxSize} items-center justify-center rounded-full transition-colors ${toneClass}`}
+            className={tileClass}
           >
             <SocialBrandIcon id={id} className={iconSize} />
           </a>
