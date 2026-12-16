@@ -7,8 +7,10 @@ import { useReducedMotion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Clock, Layers, Sparkles } from "lucide-react";
 import { serviceDivisions } from "@/data/services";
 
-const STICKY_BASE_TOP = 140;
-const STICKY_STEP_OFFSET = 8;
+const STICKY_BASE_TOP_DESKTOP = 140;
+const STICKY_STEP_DESKTOP = 8;
+const STICKY_BASE_TOP_MOBILE = 118;
+const STICKY_STEP_MOBILE = 7;
 
 type CardSurfaceTone = "navy" | "white" | "ice";
 
@@ -129,6 +131,8 @@ export function ServicesStickyShowcase() {
   const progressBarRef = useRef<HTMLDivElement>(null);
   const cardElsRef = useRef<(HTMLElement | null)[]>([]);
   const lastProgressRef = useRef<string>("0.08");
+  const lastFrameScrollRef = useRef<number>(-1);
+  const rafPendingRef = useRef<number | null>(null);
   const activeIndexRef = useRef<number>(0);
   const anchorTopsRef = useRef<number[]>([]);
   const isDesktopRef = useRef<boolean>(false);
@@ -137,39 +141,18 @@ export function ServicesStickyShowcase() {
     span: 1,
   });
 
-  // Measure section & non-sticky card anchor coordinates ONLY on mount/resize
-  useEffect(() => {
-    const sectionEl = sectionRef.current;
-    if (!sectionEl) return;
+  const applyScrollFrame = useRef<(scroll: number) => void>(() => {});
+  applyScrollFrame.current = (scroll: number) => {
+    if (Math.abs(scroll - lastFrameScrollRef.current) < 0.25) return;
+    lastFrameScrollRef.current = scroll;
 
-    const measureAll = () => {
-      isDesktopRef.current = window.innerWidth >= 1024;
-      const rect = sectionEl.getBoundingClientRect();
-      const startY = rect.top + window.scrollY - STICKY_BASE_TOP;
-      const span = Math.max(1, sectionEl.offsetHeight - window.innerHeight * 0.68);
-      boundsRef.current = { startY, span };
+    const baseTop = isDesktopRef.current
+      ? STICKY_BASE_TOP_DESKTOP
+      : STICKY_BASE_TOP_MOBILE;
+    const stepOffset = isDesktopRef.current
+      ? STICKY_STEP_DESKTOP
+      : STICKY_STEP_MOBILE;
 
-      anchorTopsRef.current = serviceDivisions.map((div) => {
-        const anchorEl = document.getElementById(`division-card-${div.slug}`);
-        if (!anchorEl) return 0;
-        return anchorEl.getBoundingClientRect().top + window.scrollY;
-      });
-    };
-
-    measureAll();
-    const ro = new ResizeObserver(measureAll);
-    ro.observe(sectionEl);
-    ro.observe(document.body);
-    window.addEventListener("resize", measureAll);
-
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", measureAll);
-    };
-  }, []);
-
-  // Sync sticky rail progress bar, active card index, and deck depth scale on Lenis scroll
-  useLenis(({ scroll }) => {
     const bar = progressBarRef.current;
     if (bar) {
       const { startY, span } = boundsRef.current;
@@ -186,8 +169,7 @@ export function ServicesStickyShowcase() {
 
     let nextActive = 0;
     for (let i = 0; i < tops.length; i += 1) {
-      const stickyThreshold =
-        tops[i] - (STICKY_BASE_TOP + i * STICKY_STEP_OFFSET + 90);
+      const stickyThreshold = tops[i] - (baseTop + i * stepOffset + 90);
       if (scroll >= stickyThreshold) {
         nextActive = i;
       }
@@ -198,7 +180,7 @@ export function ServicesStickyShowcase() {
       setActiveIndex(nextActive);
     }
 
-    if (!isDesktopRef.current || prefersReduced) {
+    if (prefersReduced) {
       for (let i = 0; i < cardElsRef.current.length; i += 1) {
         const card = cardElsRef.current[i];
         if (card && card.style.transform) {
@@ -208,6 +190,7 @@ export function ServicesStickyShowcase() {
       return;
     }
 
+    const approachWindow = isDesktopRef.current ? 280 : 240;
     for (let i = 0; i < cardElsRef.current.length; i += 1) {
       const card = cardElsRef.current[i];
       if (!card) continue;
@@ -218,13 +201,67 @@ export function ServicesStickyShowcase() {
         continue;
       }
 
-      const dockY = nextTop - (STICKY_BASE_TOP + (i + 1) * STICKY_STEP_OFFSET);
-      const approachWindow = 280;
+      const dockY = nextTop - (baseTop + (i + 1) * stepOffset);
       const rawOverlap = (scroll - (dockY - approachWindow)) / approachWindow;
       const t = Math.max(0, Math.min(1, rawOverlap));
-      const scale = (1 - t * 0.04).toFixed(4);
+      const scale = (1 - t * 0.045).toFixed(4);
       card.style.transform = `scale(${scale})`;
     }
+  };
+
+  // Measure section & non-sticky card anchor coordinates ONLY on mount/resize
+  useEffect(() => {
+    const sectionEl = sectionRef.current;
+    if (!sectionEl) return;
+
+    const measureAll = () => {
+      isDesktopRef.current = window.innerWidth >= 1024;
+      const baseTop = isDesktopRef.current
+        ? STICKY_BASE_TOP_DESKTOP
+        : STICKY_BASE_TOP_MOBILE;
+      const rect = sectionEl.getBoundingClientRect();
+      const startY = rect.top + window.scrollY - baseTop;
+      const span = Math.max(1, sectionEl.offsetHeight - window.innerHeight * 0.68);
+      boundsRef.current = { startY, span };
+
+      anchorTopsRef.current = serviceDivisions.map((div) => {
+        const anchorEl = document.getElementById(`division-card-${div.slug}`);
+        if (!anchorEl) return 0;
+        return anchorEl.getBoundingClientRect().top + window.scrollY;
+      });
+
+      lastFrameScrollRef.current = -1;
+      applyScrollFrame.current(window.scrollY);
+    };
+
+    const onNativeScroll = () => {
+      if (rafPendingRef.current !== null) return;
+      rafPendingRef.current = window.requestAnimationFrame(() => {
+        rafPendingRef.current = null;
+        applyScrollFrame.current(window.scrollY);
+      });
+    };
+
+    measureAll();
+    const ro = new ResizeObserver(measureAll);
+    ro.observe(sectionEl);
+    ro.observe(document.body);
+    window.addEventListener("resize", measureAll);
+    window.addEventListener("scroll", onNativeScroll, { passive: true });
+
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measureAll);
+      window.removeEventListener("scroll", onNativeScroll);
+      if (rafPendingRef.current !== null) {
+        window.cancelAnimationFrame(rafPendingRef.current);
+      }
+    };
+  }, []);
+
+  // Sync sticky rail progress bar, active card index, and deck depth scale on Lenis scroll
+  useLenis(({ scroll }) => {
+    applyScrollFrame.current(scroll);
   });
 
   const scrollToDivision = (slug: string, idx: number) => {
@@ -234,10 +271,17 @@ export function ServicesStickyShowcase() {
     const anchorEl = document.getElementById(`division-card-${slug}`);
     if (!anchorEl) return;
 
-    // html sets scroll-padding-top: 136px; pass only the per-card stacking ridge offset on desktop
-    const extraOffset = isDesktopRef.current ? -(idx * STICKY_STEP_OFFSET) : 0;
+    const targetTop = isDesktopRef.current
+      ? STICKY_BASE_TOP_DESKTOP + idx * STICKY_STEP_DESKTOP
+      : STICKY_BASE_TOP_MOBILE + idx * STICKY_STEP_MOBILE;
+
+    // html sets scroll-padding-top: 140px; adjust cleanly per viewport & card ridge step
+    const extraOffset = STICKY_BASE_TOP_DESKTOP - targetTop;
 
     if (lenis && !prefersReduced) {
+      if (Math.abs(window.scrollY - lenis.scroll) > 8) {
+        lenis.reset();
+      }
       lenis.scrollTo(anchorEl, {
         offset: extraOffset,
         duration: 0.85,
@@ -400,7 +444,6 @@ export function ServicesStickyShowcase() {
               const tc = getToneClasses(tone, isActive);
               const visibleCourses = div.courses.slice(0, 4);
               const extraCourseCount = div.courses.length - visibleCourses.length;
-              const desktopStickyTop = STICKY_BASE_TOP + idx * STICKY_STEP_OFFSET;
               const isThreeTrack = visibleCourses.length === 3;
 
               return (
@@ -419,11 +462,11 @@ export function ServicesStickyShowcase() {
                     }}
                     style={
                       {
-                        "--card-sticky-top": `${desktopStickyTop}px`,
+                        "--stack-step": idx,
                         zIndex: idx + 1,
                       } as React.CSSProperties
                     }
-                    className={`relative origin-top overflow-hidden rounded-3xl border p-5 transition-colors will-change-transform sm:p-5 lg:sticky lg:top-[var(--card-sticky-top)] lg:flex lg:min-h-[468px] lg:flex-col ${tc.card}`}
+                    className={`sticky top-[calc(118px+var(--stack-step)*7px)] flex min-h-[620px] origin-top flex-col overflow-hidden rounded-3xl border p-4 transition-colors will-change-transform sm:min-h-[520px] sm:p-5 lg:top-[calc(140px+var(--stack-step)*8px)] lg:min-h-[468px] ${tc.card}`}
                   >
                     {/* Subtle Lofty Editorial Watermark Number */}
                     <span
@@ -437,7 +480,7 @@ export function ServicesStickyShowcase() {
                       <div>
                         {/* Boxed Card Header Bar */}
                         <div
-                          className={`flex flex-wrap items-start justify-between gap-2.5 border-b pb-3 ${tc.divider}`}
+                          className={`flex items-start justify-between gap-2 border-b pb-3 ${tc.divider}`}
                         >
                           <div className="flex items-start gap-3 sm:items-center">
                             <span
@@ -474,9 +517,9 @@ export function ServicesStickyShowcase() {
                           </span>
                         </div>
 
-                        {/* Crisp Headline + Focus Summary (never truncated mid-word) */}
+                        {/* Crisp Headline + Focus Summary */}
                         <p
-                          className={`mt-2.5 text-xs leading-relaxed sm:text-[13px] ${tc.body}`}
+                          className={`mt-2.5 line-clamp-2 text-xs leading-relaxed sm:line-clamp-none sm:text-[13px] ${tc.body}`}
                         >
                           <strong className={tc.heading}>{div.headline}</strong> —{" "}
                           {div.focus}
@@ -487,7 +530,7 @@ export function ServicesStickyShowcase() {
                           {div.deliveryModes.map((mode) => (
                             <span
                               key={mode}
-                              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold ${tc.modePill}`}
+                              className={`inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[10px] font-semibold sm:gap-1.5 sm:px-2.5 sm:py-1 sm:text-[11px] ${tc.modePill}`}
                             >
                               <Clock
                                 className={`h-3 w-3 ${tc.modeIcon}`}
@@ -498,19 +541,25 @@ export function ServicesStickyShowcase() {
                           ))}
                         </div>
 
-                        {/* Boxed Courses Frame (1x3 balanced row for 3-track divisions, 2x2 for 4-track) */}
+                        {/* Boxed Courses Frame (2-col mobile + 3-col sm+ for 3-track, 2x2 for 4-track) */}
                         <div
-                          className={`mt-3 rounded-2xl border p-2.5 ${tc.courseBoxWrap}`}
+                          className={`mt-2.5 rounded-2xl border p-2 sm:mt-3 sm:p-2.5 ${tc.courseBoxWrap}`}
                         >
                           <div
-                            className={`grid gap-2 ${
-                              isThreeTrack ? "sm:grid-cols-3" : "sm:grid-cols-2"
+                            className={`grid gap-1.5 sm:gap-2 ${
+                              isThreeTrack
+                                ? "grid-cols-2 sm:grid-cols-3"
+                                : "grid-cols-2"
                             }`}
                           >
-                            {visibleCourses.map((course) => (
+                            {visibleCourses.map((course, courseIdx) => (
                               <div
                                 key={course.id}
-                                className={`rounded-xl border p-2.5 transition-colors ${tc.courseTile}`}
+                                className={`rounded-xl border p-2 transition-colors sm:p-2.5 ${tc.courseTile} ${
+                                  isThreeTrack && courseIdx === 2
+                                    ? "col-span-2 sm:col-span-1"
+                                    : ""
+                                }`}
                               >
                                 <div className="flex flex-wrap items-center justify-between gap-1">
                                   <span
@@ -538,10 +587,12 @@ export function ServicesStickyShowcase() {
                       {/* Outcomes + Action Footer Strip */}
                       <div className={`mt-3 border-t pt-2.5 ${tc.divider}`}>
                         <ul className="grid gap-1.5 sm:grid-cols-2">
-                          {div.outcomes.slice(0, 2).map((outcome) => (
+                          {div.outcomes.slice(0, 2).map((outcome, outcomeIdx) => (
                             <li
                               key={outcome}
-                              className={`flex items-start gap-1.5 text-xs leading-snug ${tc.outcomeText}`}
+                              className={`items-start gap-1.5 text-xs leading-snug ${
+                                outcomeIdx > 0 ? "hidden sm:flex" : "flex"
+                              } ${tc.outcomeText}`}
                             >
                               <CheckCircle2
                                 className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${tc.outcomeIcon}`}
@@ -574,7 +625,7 @@ export function ServicesStickyShowcase() {
                           {extraCourseCount > 0 && (
                             <Link
                               href={`/services/${div.slug}`}
-                              className={`inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold hover:underline ${tc.extraLink}`}
+                              className={`hidden items-center gap-1.5 font-mono text-[11px] font-semibold hover:underline sm:inline-flex ${tc.extraLink}`}
                             >
                               <Layers className="h-3.5 w-3.5" aria-hidden="true" />+
                               {extraCourseCount} more tracks
