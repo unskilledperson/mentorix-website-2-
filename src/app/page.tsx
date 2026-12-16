@@ -1,14 +1,7 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  CalendarCheck,
-  CheckCircle2,
-  Quote,
-  Sparkles,
-} from "lucide-react";
+import { ArrowRight, Quote } from "lucide-react";
 import { siteConfig } from "@/data/site";
-import { HeroKineticHeadline } from "@/components/HeroKineticHeadline";
-import { HomeHeroMedia } from "@/components/HomeHeroMedia";
+import { ScrollVideoHero } from "@/components/ScrollVideoHero";
 import { TrendingCoursesCarousel } from "@/components/TrendingCoursesCarousel";
 import { ServicesStickyShowcase } from "@/components/ServicesStickyShowcase";
 import { FaqAccordion } from "@/components/FaqAccordion";
@@ -17,78 +10,8 @@ import { Reveal } from "@/components/MotionPrimitives";
 export default function HomePage() {
   return (
     <div className="overflow-x-clip">
-      {/* 1. Theme-Responsive Hero with 5 High-Res Pictures + Unblurred Pathway Video */}
-      <section className="relative border-b border-[var(--t-border)] bg-[var(--t-hero-bg)] pb-12 pt-10 text-[var(--t-hero-fg)] transition-colors sm:pb-16 sm:pt-14 lg:pb-20 lg:pt-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Left Copy */}
-            <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--t-border)] bg-[var(--t-card)]/90 px-3.5 py-1.5 text-xs font-semibold text-[var(--t-ink)] shadow-2xs">
-                <Sparkles className="h-3.5 w-3.5 text-[var(--t-accent-text)]" aria-hidden="true" />
-                Al Karama, Dubai · UAE Working Professionals &amp; Families
-              </div>
-
-              <div className="mt-5">
-                <HeroKineticHeadline />
-              </div>
-
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--t-hero-muted)] sm:text-lg">
-                Mentorix Institute equips UAE professionals with trending AI, logistics,
-                and corporate skills — and guides families through NRI admissions to
-                India, accredited online degrees, study abroad, Grades 7–12 tuition, and
-                MOFA attestation.
-              </p>
-
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <Link
-                  href="/services/professional-corporate-ai"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[var(--t-accent)] px-6 py-3 text-sm font-bold text-[var(--t-accent-fg)] shadow-sm transition-colors hover:bg-[var(--t-accent-hover)]"
-                >
-                  Explore Trending AI Courses
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <Link
-                  href="/contact#enquiry-form"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[var(--t-border)] bg-[var(--t-card)] px-6 py-3 text-sm font-semibold text-[var(--t-ink)] transition-colors hover:border-[var(--t-accent)]"
-                >
-                  <CalendarCheck className="h-4 w-4 text-[var(--t-accent-text)]" aria-hidden="true" />
-                  Book Free Consultation
-                </Link>
-              </div>
-
-              <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-[var(--t-hero-fg)] sm:text-sm">
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-[var(--t-accent-text)]" aria-hidden="true" />
-                  Evening &amp; Weekend UAE Cohorts
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-[var(--t-accent-text)]" aria-hidden="true" />
-                  In-Centre &amp; Hybrid Online
-                </span>
-              </div>
-            </div>
-
-            {/* Right 5 High-Res Hero Pictures + Sharp Unblurred Video Showcase */}
-            <div className="lg:col-span-6">
-              <HomeHeroMedia />
-            </div>
-          </div>
-
-          {/* Bottom Hero Stats Strip */}
-          <dl className="mt-12 grid grid-cols-2 gap-4 border-t border-[var(--t-border)] pt-8 sm:grid-cols-4">
-            {siteConfig.stats.map((stat) => (
-              <div key={stat.label}>
-                <dt className="text-xs font-semibold uppercase tracking-wider text-[var(--t-hero-muted)]">
-                  {stat.label}
-                </dt>
-                <dd className="mt-1 font-display text-2xl font-bold text-[var(--t-hero-fg)] sm:text-3xl">
-                  {stat.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      {/* 1. Full-Size Lenis Animated Scrolling Study Cohort Video Hero */}
+      <ScrollVideoHero />
 
       {/* 2. Editorial Statement Band */}
       <section className="bg-[var(--t-card)] py-16 sm:py-20 lg:py-24">

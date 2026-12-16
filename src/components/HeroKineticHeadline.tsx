@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 const WORDS = ["AI skills", "NRI seats", "online degrees", "global careers"];
 
-export function HeroKineticHeadline() {
+export function HeroKineticHeadline({ onDark = false }: { onDark?: boolean }) {
   const [index, setIndex] = useState(0);
   const prefersReduced = useReducedMotion();
 
@@ -17,10 +17,18 @@ export function HeroKineticHeadline() {
     return () => clearInterval(timer);
   }, [prefersReduced]);
 
+  const baseTextClass = onDark ? "text-white" : "text-[var(--t-hero-fg)]";
+  const accentTextClass = onDark ? "text-[#FF8E86]" : "text-[var(--t-accent-text)]";
+  const dotColorClass = onDark ? "text-[#E8544A]" : "text-[var(--t-accent)]";
+
   return (
-    <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-[var(--t-hero-fg)] sm:text-5xl lg:text-6xl">
+    <h1
+      className={`font-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[54px] ${baseTextClass}`}
+    >
       <span className="block">Real-world</span>
-      <span className="mt-1 inline-flex min-h-[1.15em] items-center overflow-hidden text-[var(--t-accent-text)]">
+      <span
+        className={`mt-1 inline-flex min-h-[1.15em] items-center overflow-hidden ${accentTextClass}`}
+      >
         {prefersReduced ? (
           <span>{WORDS[0]}</span>
         ) : (
@@ -39,7 +47,7 @@ export function HeroKineticHeadline() {
         )}
       </span>
       <span className="block">
-        by guidance<span className="text-[var(--t-accent)]">.</span>
+        by guidance<span className={dotColorClass}>.</span>
       </span>
     </h1>
   );
