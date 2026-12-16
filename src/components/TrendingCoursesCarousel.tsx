@@ -7,6 +7,7 @@ import {
   CalendlyCarousel,
   type CarouselItem,
 } from "@/components/ui/connected-carousel";
+import { TextShimmerWave } from "@/components/core/text-shimmer-wave";
 import { serviceDivisions } from "@/data/services";
 
 export function TrendingCoursesCarousel() {
@@ -52,7 +53,17 @@ export function TrendingCoursesCarousel() {
               id="trending-courses-heading"
               className="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl"
             >
-              Trending AI &amp; Corporate Courses
+              <TextShimmerWave
+                as="span"
+                className="[--base-color:#E8F2FA] [--base-gradient-color:#5EB1EF]"
+                duration={1.35}
+                spread={1}
+                zDistance={1}
+                scaleDistance={1.08}
+                rotateYDistance={18}
+              >
+                Trending AI & Corporate Courses
+              </TextShimmerWave>
             </h2>
             <p className="mt-3 text-base leading-relaxed text-[#DCE8F5] sm:text-lg">
               Click the side previews, use the progress bars below, or let the showcase

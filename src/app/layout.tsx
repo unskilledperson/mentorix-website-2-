@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Lexend, Newsreader, Source_Sans_3 } from "next/font/google";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
@@ -58,6 +60,7 @@ export default function RootLayout({
     >
       <body className="min-h-screen flex flex-col bg-[var(--t-page-bg)] text-[var(--t-ink)]">
         <ThemeProvider>
+          <SmoothScrollProvider />
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[var(--t-dark-band)] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"

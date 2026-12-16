@@ -257,7 +257,10 @@ export function Navbar() {
             transition={{ duration: 0.22, ease: "easeOut" }}
             className="overflow-hidden border-t border-white/15 bg-[#0F1E3C] text-white lg:hidden"
           >
-            <div className="max-h-[calc(100vh-96px)] overflow-y-auto px-4 pb-6 pt-3 shadow-lg">
+            <div
+              data-lenis-prevent
+              className="max-h-[calc(100vh-96px)] overflow-y-auto px-4 pb-6 pt-3 shadow-lg"
+            >
               <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
                 {siteConfig.navLinks.map((link) => {
                   const active = isActive(link.href);

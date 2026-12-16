@@ -10,7 +10,7 @@ import { siteConfig } from "@/data/site";
 import { HeroKineticHeadline } from "@/components/HeroKineticHeadline";
 import { HomeHeroMedia } from "@/components/HomeHeroMedia";
 import { TrendingCoursesCarousel } from "@/components/TrendingCoursesCarousel";
-import { ServicesAnimatedList } from "@/components/ServicesAnimatedList";
+import { ServicesStickyShowcase } from "@/components/ServicesStickyShowcase";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { Reveal } from "@/components/MotionPrimitives";
 
@@ -124,35 +124,8 @@ export default function HomePage() {
       {/* 3. Connected Carousel for 10 Trending AI & Corporate Courses */}
       <TrendingCoursesCarousel />
 
-      {/* 4. Services Animated Dropdown List */}
-      <section className="bg-[var(--t-page-bg)] py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--t-accent-text)]">
-                Our Expertise · 5 Divisions
-              </p>
-              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[var(--t-ink)] sm:text-4xl lg:text-5xl">
-                Five divisions<span className="text-[var(--t-accent)]">.</span> One
-                trusted partner<span className="text-[var(--t-accent)]">.</span>
-              </h2>
-              <p className="mt-3 text-base text-[var(--t-muted)]">
-                Tap any division below to expand its programmes, delivery formats, and
-                outcomes — or jump to its dedicated page.
-              </p>
-            </div>
-            <Link
-              href="/services"
-              className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-[var(--t-accent)] px-5 py-2.5 text-sm font-semibold text-[var(--t-accent-fg)] transition-colors hover:bg-[var(--t-accent-hover)]"
-            >
-              Open Full Services Hub
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <ServicesAnimatedList />
-        </div>
-      </section>
+      {/* 4. Lenis Sticky Showcase for Five Specialist Divisions */}
+      <ServicesStickyShowcase />
 
       {/* 5. The Mentorix Advantage */}
       <section className="bg-[var(--t-card)] py-16 sm:py-20">
