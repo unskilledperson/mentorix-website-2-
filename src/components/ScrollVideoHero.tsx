@@ -286,7 +286,7 @@ export function ScrollVideoHero() {
             />
           </div>
 
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 pr-16 sm:px-6 sm:pr-48">
+          <div className="mx-auto flex max-w-7xl flex-nowrap items-center justify-between gap-2 px-4 py-2 pr-[76px] sm:gap-3 sm:px-6 sm:py-2.5 sm:pr-48">
             {/* Scroll Chapters Indicator */}
             <div className="hidden items-center gap-4 lg:flex">
               {SCROLL_CHAPTERS.map((ch, idx) => {
@@ -318,9 +318,9 @@ export function ScrollVideoHero() {
               })}
             </div>
 
-            {/* Compact Mobile Chapter / Quick Stats */}
-            <div className="flex items-center gap-3 lg:hidden">
-              <span className="inline-flex h-6 w-6 items-center justify-center rounded bg-[#E8544A] font-mono text-[10px] font-bold text-white">
+            {/* Compact Mobile Chapter Indicator (Single Row) */}
+            <div className="flex min-w-0 flex-1 items-center gap-2.5 lg:hidden">
+              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded bg-[#E8544A] font-mono text-[10px] font-bold text-white">
                 {SCROLL_CHAPTERS[activeChapter].code}
               </span>
               <div className="min-w-0">
@@ -334,12 +334,12 @@ export function ScrollVideoHero() {
             </div>
 
             {/* Right Controls: Video Pause/Play + Explore Scroll */}
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
               <button
                 type="button"
                 onClick={togglePlay}
                 aria-label={isPlaying ? "Pause study reel video" : "Play study reel video"}
-                className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 font-mono text-[11px] font-semibold text-[#DCE8F5] transition-colors hover:border-[#69BAF7] hover:text-white"
+                className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#DCE8F5] transition-colors hover:border-[#69BAF7] hover:text-white sm:min-h-[38px] sm:px-3 sm:py-1.5"
               >
                 {isPlaying ? (
                   <>
@@ -358,7 +358,7 @@ export function ScrollVideoHero() {
                 <button
                   type="button"
                   onClick={scrollPastHero}
-                  className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border border-[#2A4678] bg-[#162A50] px-3.5 py-1.5 font-mono text-[11px] font-semibold text-[#B8D5E6] transition-colors hover:border-[#69BAF7] hover:text-white"
+                  className="inline-flex min-h-[36px] cursor-pointer items-center gap-1 rounded-full border border-[#2A4678] bg-[#162A50] px-3 py-1 font-mono text-[11px] font-semibold text-[#B8D5E6] transition-colors hover:border-[#69BAF7] hover:text-white sm:min-h-[38px] sm:gap-1.5 sm:px-3.5 sm:py-1.5"
                 >
                   <span>Scroll</span>
                   <ArrowDown className="h-3 w-3 text-[#E8544A]" aria-hidden="true" />
@@ -367,18 +367,18 @@ export function ScrollVideoHero() {
             </div>
           </div>
 
-          {/* Slim Midnight Stats Bar on Desktop & Mobile */}
-          <dl className="border-t border-white/10 bg-[#071022]/90">
-            <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-1 px-4 py-1.5 pr-16 sm:grid-cols-4 sm:px-6 sm:pr-48">
+          {/* Slim Midnight Stats Bar (Desktop Only — avoids cramped wrapping on mobile) */}
+          <dl className="hidden border-t border-white/10 bg-[#071022]/90 lg:block">
+            <div className="mx-auto grid max-w-7xl grid-cols-4 gap-x-6 px-6 py-2 pr-52">
               {siteConfig.stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="flex items-baseline justify-between gap-2 sm:justify-start"
+                  className="flex min-w-0 items-center gap-2.5"
                 >
-                  <dd className="font-display text-sm font-bold text-white sm:text-base">
+                  <dd className="shrink-0 whitespace-nowrap font-display text-base font-bold text-white">
                     {stat.value}
                   </dd>
-                  <dt className="truncate font-mono text-[10px] uppercase tracking-wider text-[#B8D5E6]">
+                  <dt className="font-mono text-[10px] leading-tight uppercase tracking-wider text-[#B8D5E6]">
                     {stat.label}
                   </dt>
                 </div>
