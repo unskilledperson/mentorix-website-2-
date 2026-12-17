@@ -50,6 +50,14 @@ export function CareerApplicationForm() {
         </div>
       ) : (
         <form action={formAction} className="mt-6 space-y-4">
+          <input
+            type="text"
+            name="companyWebsite"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="hidden"
+          />
           {state.message && !state.success && (
             <p
               role="alert"

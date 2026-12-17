@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ServicesAnimatedList } from "@/components/ServicesAnimatedList";
 import { CoursesFilterExplorer } from "@/components/CoursesFilterExplorer";
 
@@ -6,6 +7,14 @@ export const metadata: Metadata = {
   title: "Services & Programmes",
   description:
     "Explore Mentorix Institute's 5 priority divisions with animated programme breakdowns: Professional & Trending AI Courses, NRI Admissions to India & Online Universities, Study Abroad, School Tuition (7–12), and Attestation & Equivalency.",
+  alternates: { canonical: "/services" },
+  openGraph: {
+    title: "Services & Programmes | Mentorix Institute",
+    description:
+      "Explore Mentorix Institute's 5 priority divisions and 22 career and academic programmes in Dubai, UAE.",
+    url: "/services",
+    images: ["/images/heroes/hero-services.jpg"],
+  },
 };
 
 export default function ServicesPage() {
@@ -29,11 +38,13 @@ export default function ServicesPage() {
             </div>
             <div className="lg:col-span-6">
               <div className="overflow-hidden rounded-3xl border border-[var(--t-border)] bg-[var(--t-card)] p-2.5 shadow-lg">
-                <img
+                <Image
                   src="/images/heroes/hero-services.jpg"
                   alt="Professionals collaborating on AI, cloud, and logistics analytics courses in Dubai"
                   width={1280}
                   height={720}
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 600px"
                   className="aspect-video w-full rounded-2xl object-cover"
                 />
               </div>

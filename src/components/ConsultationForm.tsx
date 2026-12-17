@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { CheckCircle2, MessageCircle, Send } from "lucide-react";
 import { submitConsultationAction, type FormSubmissionState } from "@/app/actions";
 import { serviceDivisions } from "@/data/services";
@@ -20,6 +21,22 @@ export function ConsultationForm({
   defaultDivision = serviceDivisions[0].title,
   defaultProgramme = "",
 }: ConsultationFormProps) {
+  const searchParams = useSearchParams();
+  const [selectedDivision, setSelectedDivision] = useState(defaultDivision);
+  const [programmeNote, setProgrammeNote] = useState(defaultProgramme);
+
+  useEffect(() => {
+    const paramDiv = searchParams.get("division");
+    if (paramDiv) {
+      const matched = serviceDivisions.find((d) => d.title === paramDiv);
+      if (matched) setSelectedDivision(matched.title);
+    }
+    const paramProg = searchParams.get("programme");
+    if (paramProg) {
+      setProgrammeNote(paramProg.slice(0, 140));
+    }
+  }, [searchParams]);
+
   const [state, formAction, isPending] = useActionState(
     submitConsultationAction,
     initialState
@@ -74,6 +91,14 @@ export function ConsultationForm({
         </div>
       ) : (
         <form action={formAction} className="space-y-4">
+          <input
+            type="text"
+            name="companyWebsite"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="hidden"
+          />
           {state.message && !state.success && (
             <p
               role="alert"
@@ -168,7 +193,8 @@ export function ConsultationForm({
             <select
               id="division"
               name="division"
-              defaultValue={defaultDivision}
+              value={selectedDivision}
+              onChange={(e) => setSelectedDivision(e.target.value)}
               className="min-h-[44px] w-full rounded-xl border border-[var(--t-border)] bg-[var(--t-surface-soft)] px-3.5 text-sm text-[var(--t-ink)] focus:border-[var(--t-accent)] focus:outline-none"
             >
               {serviceDivisions.map((div) => (
@@ -190,7 +216,8 @@ export function ConsultationForm({
               id="notes"
               name="notes"
               rows={3}
-              defaultValue={defaultProgramme}
+              value={programmeNote}
+              onChange={(e) => setProgrammeNote(e.target.value)}
               placeholder="Tell us your preferred course, corporate team size, NRI admission target, or document service..."
               className="w-full rounded-xl border border-[var(--t-border)] bg-[var(--t-surface-soft)] p-3.5 text-sm text-[var(--t-ink)] focus:border-[var(--t-accent)] focus:outline-none"
             />

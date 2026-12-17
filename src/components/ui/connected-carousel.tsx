@@ -35,6 +35,7 @@ export interface CalendlyCarouselProps extends HTMLAttributes<HTMLDivElement> {
 type ScreenTier = "mobile" | "tablet" | "desktop";
 
 const VISIBLE_OFFSETS = [-4, -3, -2, -1, 0, 1, 2, 3, 4] as const;
+const COMPACT_OFFSETS = [-2, -1, 0, 1, 2] as const;
 
 const TRANSITION_SPRING = {
   type: "spring",
@@ -51,6 +52,7 @@ export function CalendlyCarousel({
   ...props
 }: CalendlyCarouselProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const progressFillRef = useRef<HTMLDivElement>(null);
   const animationFrameRef = useRef<number | null>(null);
   const lastTimeRef = useRef<number | null>(null);
   const elapsedRef = useRef<number>(0);
@@ -58,7 +60,7 @@ export function CalendlyCarousel({
   const dragMovedRef = useRef<boolean>(false);
 
   const [page, setPage] = useState<number>(0);
-  const [progress, setProgress] = useState<number>(0);
+  const [isInView, setIsInView] = useState<boolean>(true);
   const [isHovered, setIsHovered] = useState<boolean>(false);
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const [dragOffset, setDragOffset] = useState<number>(0);
@@ -67,6 +69,25 @@ export function CalendlyCarousel({
 
   const total = items.length;
   const activeIndex = ((page % total) + total) % total;
+
+  const resetProgressBar = useCallback(() => {
+    elapsedRef.current = 0;
+    lastTimeRef.current = null;
+    if (progressFillRef.current) {
+      progressFillRef.current.style.transform = "scaleX(0)";
+    }
+  }, []);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const handleResize = () => {
@@ -91,7 +112,7 @@ export function CalendlyCarousel({
   }, []);
 
   useEffect(() => {
-    if ((pauseOnHover && isHovered) || isDragging) {
+    if ((pauseOnHover && isHovered) || isDragging || !isInView) {
       lastTimeRef.current = null;
       return;
     }
@@ -106,14 +127,15 @@ export function CalendlyCarousel({
       elapsedRef.current += delta;
 
       if (elapsedRef.current >= autoPlayInterval) {
-        elapsedRef.current = 0;
-        lastTimeRef.current = null;
-        setProgress(0);
+        resetProgressBar();
         setPage((curr) => curr + 1);
         return;
       }
 
-      setProgress(Math.min((elapsedRef.current / autoPlayInterval) * 100, 100));
+      const ratio = Math.min(elapsedRef.current / autoPlayInterval, 1);
+      if (progressFillRef.current) {
+        progressFillRef.current.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      }
       animationFrameRef.current = requestAnimationFrame(step);
     };
 
@@ -125,21 +147,17 @@ export function CalendlyCarousel({
       }
       lastTimeRef.current = null;
     };
-  }, [page, pauseOnHover, isHovered, isDragging, autoPlayInterval]);
+  }, [page, pauseOnHover, isHovered, isDragging, isInView, autoPlayInterval, resetProgressBar]);
 
   const handlePrev = useCallback(() => {
-    elapsedRef.current = 0;
-    lastTimeRef.current = null;
-    setProgress(0);
+    resetProgressBar();
     setPage((curr) => curr - 1);
-  }, []);
+  }, [resetProgressBar]);
 
   const handleNext = useCallback(() => {
-    elapsedRef.current = 0;
-    lastTimeRef.current = null;
-    setProgress(0);
+    resetProgressBar();
     setPage((curr) => curr + 1);
-  }, []);
+  }, [resetProgressBar]);
 
   const handleSelectTab = (event: MouseEvent<HTMLButtonElement>) => {
     const indexStr = event.currentTarget.dataset.index;
@@ -154,9 +172,7 @@ export function CalendlyCarousel({
         diff += total;
       }
 
-      elapsedRef.current = 0;
-      lastTimeRef.current = null;
-      setProgress(0);
+      resetProgressBar();
       setPage((curr) => curr + diff);
     }
   };
@@ -172,9 +188,7 @@ export function CalendlyCarousel({
       const offset = Number.parseInt(offsetStr, 10);
 
       if (offset !== 0) {
-        elapsedRef.current = 0;
-        lastTimeRef.current = null;
-        setProgress(0);
+        resetProgressBar();
         setPage((curr) => curr + offset);
       }
     }
@@ -303,7 +317,7 @@ export function CalendlyCarousel({
             : "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
         }}
       >
-        {VISIBLE_OFFSETS.map((offset) => {
+        {(tier === "desktop" ? VISIBLE_OFFSETS : COMPACT_OFFSETS).map((offset) => {
           const virtualIndex = page + offset;
           const itemIndex = ((virtualIndex % total) + total) % total;
           const item = items[itemIndex];
@@ -623,7 +637,8 @@ export function CalendlyCarousel({
                       alt={item.alt || item.author}
                       src={item.defaultImage}
                       fill
-                      unoptimized
+                      sizes="(max-width: 767px) 90px, 120px"
+                      loading={Math.abs(offset) <= 1 ? "eager" : "lazy"}
                       draggable={false}
                       style={{ objectFit: "cover" }}
                       className="size-full object-cover"
@@ -711,7 +726,8 @@ export function CalendlyCarousel({
                         alt={item.alt || item.author}
                         src={item.selectedImage}
                         fill
-                        unoptimized
+                        sizes="(max-width: 767px) 340px, 330px"
+                        loading={isActive || Math.abs(offset) <= 1 ? "eager" : "lazy"}
                         draggable={false}
                         style={{ objectFit: "cover" }}
                         className="size-full object-cover"
@@ -764,10 +780,11 @@ export function CalendlyCarousel({
               >
                 {isSelected && (
                   <div
+                    ref={progressFillRef}
                     className="h-full rounded-[3px] bg-[var(--t-accent)]"
                     style={{
                       transformOrigin: "0% 50%",
-                      transform: `scaleX(${progress / 100})`,
+                      transform: "scaleX(0)",
                     }}
                   />
                 )}

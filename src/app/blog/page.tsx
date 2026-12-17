@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { BlogExplorer } from "@/components/BlogExplorer";
 
 export const metadata: Metadata = {
   title: "Blog & Career Insights",
   description:
     "Guides from Mentorix Institute Dubai on AI upskilling for UAE professionals, NRI admissions to India, online degrees, study abroad, school tuition, and MOFA attestation.",
+  alternates: { canonical: "/blog" },
+  openGraph: {
+    title: "Blog & Career Insights | Mentorix Institute",
+    description:
+      "Actionable guides from Mentorix Institute Dubai on AI careers, NRI admissions, study abroad, and UAE attestation.",
+    url: "/blog",
+    images: ["/images/heroes/hero-blog.jpg"],
+  },
 };
 
 export default function BlogPage() {
@@ -27,11 +36,13 @@ export default function BlogPage() {
             </div>
             <div className="lg:col-span-6">
               <div className="overflow-hidden rounded-3xl border border-[var(--t-border)] bg-[var(--t-card)] p-2.5 shadow-lg">
-                <img
+                <Image
                   src="/images/heroes/hero-blog.jpg"
                   alt="Editorial reading desk overlooking Dubai skyline"
                   width={1280}
                   height={720}
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 600px"
                   className="aspect-video w-full rounded-2xl object-cover"
                 />
               </div>

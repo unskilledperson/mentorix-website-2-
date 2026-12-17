@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import { Suspense } from "react";
 import { Phone, Mail, MapPin, Clock, MessageCircle } from "lucide-react";
 import { siteConfig } from "@/data/site";
-import { serviceDivisions } from "@/data/services";
 import { ConsultationForm } from "@/components/ConsultationForm";
 import { LocationMapCard } from "@/components/LocationMapCard";
 import { FaqAccordion } from "@/components/FaqAccordion";
@@ -10,20 +11,17 @@ export const metadata: Metadata = {
   title: "Contact & Enquiry",
   description:
     "Contact Mentorix Institute at Office No. 102, Block No. 1, Office Land Building, Al Karama, Dubai, UAE. Call or WhatsApp +971 50 435 2021.",
+  alternates: { canonical: "/contact" },
+  openGraph: {
+    title: "Contact & Enquiry | Mentorix Institute",
+    description:
+      "Book a free consultation with Mentorix Institute in Al Karama, Dubai or online.",
+    url: "/contact",
+    images: ["/images/heroes/hero-contact.jpg"],
+  },
 };
 
-export default async function ContactPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ division?: string; programme?: string }>;
-}) {
-  const params = await searchParams;
-  const requestedDivision = params.division ?? "";
-  const defaultDivision =
-    serviceDivisions.find((d) => d.title === requestedDivision)?.title ??
-    serviceDivisions[0].title;
-  const defaultProgramme = (params.programme ?? "").slice(0, 140);
-
+export default function ContactPage() {
   return (
     <>
       <section className="border-b border-[var(--t-border)] bg-[var(--t-hero-bg)] py-14 text-[var(--t-hero-fg)] sm:py-18">
@@ -44,11 +42,13 @@ export default async function ContactPage({
             </div>
             <div className="lg:col-span-6">
               <div className="overflow-hidden rounded-3xl border border-[var(--t-border)] bg-[var(--t-card)] p-2.5 shadow-lg">
-                <img
+                <Image
                   src="/images/heroes/hero-contact.jpg"
                   alt="Mentorix Institute Al Karama Dubai consultation lounge"
                   width={1280}
                   height={720}
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 600px"
                   className="aspect-video w-full rounded-2xl object-cover"
                 />
               </div>
@@ -118,10 +118,13 @@ export default async function ContactPage({
           </div>
 
           <div className="lg:col-span-7">
-            <ConsultationForm
-              defaultDivision={defaultDivision}
-              defaultProgramme={defaultProgramme}
-            />
+            <Suspense
+              fallback={
+                <div className="h-[520px] animate-pulse rounded-3xl border border-[var(--t-border)] bg-[var(--t-card)]" />
+              }
+            >
+              <ConsultationForm />
+            </Suspense>
           </div>
         </div>
       </section>

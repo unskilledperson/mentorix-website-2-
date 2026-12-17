@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Users } from "lucide-react";
 import { getDivisionBySlug, serviceDivisions } from "@/data/services";
@@ -21,6 +23,13 @@ export async function generateMetadata({
   return {
     title: `${division.title} — Division ${division.number}`,
     description: division.description,
+    alternates: { canonical: `/services/${division.slug}` },
+    openGraph: {
+      title: `${division.title} | Mentorix Institute`,
+      description: division.description,
+      url: `/services/${division.slug}`,
+      images: [division.image],
+    },
   };
 }
 
@@ -88,11 +97,13 @@ export default async function ServiceDivisionDetailPage({
 
             <div className="lg:col-span-5">
               <div className="overflow-hidden rounded-3xl border border-[var(--t-border)] bg-[var(--t-card)] p-2.5 shadow-lg">
-                <img
+                <Image
                   src={division.image}
                   alt={division.imageAlt}
                   width={1280}
                   height={720}
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 520px"
                   className="aspect-video w-full rounded-2xl object-cover"
                 />
               </div>
@@ -190,7 +201,13 @@ export default async function ServiceDivisionDetailPage({
       {/* Pre-filled Consultation Form */}
       <section className="border-t border-[var(--t-border)] bg-[var(--t-page-bg)] py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <ConsultationForm defaultDivision={division.title} />
+          <Suspense
+            fallback={
+              <div className="h-[520px] animate-pulse rounded-3xl border border-[var(--t-border)] bg-[var(--t-card)]" />
+            }
+          >
+            <ConsultationForm defaultDivision={division.title} />
+          </Suspense>
 
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--t-border)] pt-6">
             {prevDivision ? (

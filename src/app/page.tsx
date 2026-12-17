@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Quote } from "lucide-react";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 import { siteConfig } from "@/data/site";
 import { ScrollVideoHero } from "@/components/ScrollVideoHero";
 import { TrendingCoursesCarousel } from "@/components/TrendingCoursesCarousel";

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Mail, MapPin, Phone, Clock, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { serviceDivisions } from "@/data/services";
@@ -12,11 +13,12 @@ export function Footer() {
           {/* Brand Column */}
           <div className="lg:col-span-4">
             <Link href="/" className="inline-block" aria-label="Mentorix Institute Home">
-              <img
+              <Image
                 src="/images/mentorix-logo-light.png"
                 alt="Mentorix Institute"
                 width={200}
                 height={45}
+                sizes="200px"
                 className="h-10 w-auto object-contain sm:h-11"
               />
             </Link>

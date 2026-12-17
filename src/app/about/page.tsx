@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Compass, Target, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/data/site";
 
@@ -7,6 +8,14 @@ export const metadata: Metadata = {
   title: "About Us",
   description:
     "Learn about Mentorix Institute in Al Karama, Dubai — our vision, mission, principles, and five specialist divisions serving UAE professionals and students.",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About Us | Mentorix Institute",
+    description:
+      "Learn about Mentorix Institute in Al Karama, Dubai — our vision, mission, principles, and five specialist divisions.",
+    url: "/about",
+    images: ["/images/heroes/hero-about.jpg"],
+  },
 };
 
 export default function AboutPage() {
@@ -42,11 +51,13 @@ export default function AboutPage() {
 
             <div className="lg:col-span-6">
               <div className="overflow-hidden rounded-3xl border border-[var(--t-border)] bg-[var(--t-card)] p-2.5 shadow-lg">
-                <img
+                <Image
                   src="/images/heroes/hero-about.jpg"
                   alt="Mentorix Institute leadership and educators in Dubai campus"
                   width={1280}
                   height={720}
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 600px"
                   className="aspect-video w-full rounded-2xl object-cover"
                 />
               </div>
@@ -76,7 +87,7 @@ export default function AboutPage() {
                 <Target className="h-5 w-5" aria-hidden="true" />
               </div>
               <h2 className="mt-4 font-display text-2xl font-bold">Our Mission</h2>
-              <p className="mt-3 text-base leading-relaxed text-[#DCE8F5]">
+              <p className="mt-3 text-base leading-relaxed text-[var(--t-dark-band-muted)]">
                 {siteConfig.mission}
               </p>
             </div>

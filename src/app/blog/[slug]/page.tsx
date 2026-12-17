@@ -21,6 +21,13 @@ export async function generateMetadata({
   return {
     title: post.title,
     description: post.excerpt,
+    alternates: { canonical: `/blog/${post.slug}` },
+    openGraph: {
+      title: `${post.title} | Mentorix Institute`,
+      description: post.excerpt,
+      url: `/blog/${post.slug}`,
+      type: "article",
+    },
   };
 }
 
@@ -107,13 +114,13 @@ export default async function BlogPostPage({
 
         {relatedDivision && (
           <div className="mt-12 rounded-3xl bg-[var(--t-dark-band)] p-7 text-white sm:p-8">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#B8D5E6]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--t-dark-band-eyebrow)]">
               Related Mentorix Division ({relatedDivision.number})
             </p>
             <h2 className="mt-2 font-display text-2xl font-bold">
               {relatedDivision.title}
             </h2>
-            <p className="mt-2 text-sm text-[#DCE8F5]">{relatedDivision.headline}</p>
+            <p className="mt-2 text-sm text-[var(--t-dark-band-muted)]">{relatedDivision.headline}</p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link
                 href={`/services/${relatedDivision.slug}`}

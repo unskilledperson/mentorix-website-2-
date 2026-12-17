@@ -2,13 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronDown, CheckCircle2, Clock } from "lucide-react";
 import { serviceDivisions } from "@/data/services";
 
 export function ServicesAnimatedList() {
   const [openSlug, setOpenSlug] = useState<string | null>(serviceDivisions[0].slug);
-  const prefersReduced = useReducedMotion();
 
   return (
     <div className="divide-y divide-[var(--t-border)] rounded-3xl border border-[var(--t-border)] bg-[var(--t-card)] shadow-xs">
@@ -77,19 +75,19 @@ export function ServicesAnimatedList() {
               </div>
             </button>
 
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={triggerId}
-                  initial={prefersReduced ? false : { opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  exit={prefersReduced ? undefined : { opacity: 0, height: 0 }}
-                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                  className="overflow-hidden"
-                >
-                  <div className="border-t border-[var(--t-border)] bg-[var(--t-surface-soft)] px-5 pb-7 pt-5 sm:px-8">
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={triggerId}
+              aria-hidden={!isOpen}
+              className={`grid transition-[grid-template-rows,opacity] duration-250 ease-out motion-reduce:transition-none ${
+                isOpen
+                  ? "grid-rows-[1fr] opacity-100"
+                  : "pointer-events-none grid-rows-[0fr] opacity-0"
+              }`}
+            >
+              <div className="overflow-hidden">
+                <div className="border-t border-[var(--t-border)] bg-[var(--t-surface-soft)] px-5 pb-7 pt-5 sm:px-8">
                     <div className="grid gap-6 lg:grid-cols-12">
                       <div className="lg:col-span-5">
                         <p className="text-sm leading-relaxed text-[var(--t-muted)] sm:text-base">
@@ -170,10 +168,9 @@ export function ServicesAnimatedList() {
                       </div>
                     </div>
                   </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+                </div>
+              </div>
+            </div>
         );
       })}
     </div>

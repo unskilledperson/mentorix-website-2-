@@ -116,7 +116,9 @@ export function ScrollVideoHero() {
 
     const measure = () => {
       const rect = el.getBoundingClientRect();
-      const headerOffset = window.innerWidth >= 1024 ? 136 : 118;
+      const headerEl = document.querySelector("header");
+      const headerOffset =
+        headerEl?.offsetHeight || (window.innerWidth >= 1024 ? 136 : 118);
       const startY = rect.top + window.scrollY - headerOffset;
       const stickyViewportHeight = window.innerHeight - headerOffset;
       const span = Math.max(1, el.offsetHeight - stickyViewportHeight);
@@ -196,7 +198,7 @@ export function ScrollVideoHero() {
             loop
             muted
             playsInline
-            preload="auto"
+            preload="metadata"
             poster="/images/heroes/hero-services.jpg"
             aria-label="Professionals and students studying together in Mentorix Institute Dubai"
             className="h-full w-full object-cover object-center"

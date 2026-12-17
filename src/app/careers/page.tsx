@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Briefcase, MapPin, CheckCircle2, ArrowDown } from "lucide-react";
 import { careerOpenings } from "@/data/careers";
 import { siteConfig } from "@/data/site";
@@ -8,6 +9,14 @@ export const metadata: Metadata = {
   title: "Careers",
   description:
     "Join Mentorix Institute in Al Karama, Dubai. Explore openings for AI & Corporate Trainers, NRI Admissions Counsellors, IELTS Instructors, and Student Relations staff.",
+  alternates: { canonical: "/careers" },
+  openGraph: {
+    title: "Careers | Mentorix Institute",
+    description:
+      "Join Mentorix Institute in Al Karama, Dubai across corporate training, admissions advising, and language instruction.",
+    url: "/careers",
+    images: ["/images/heroes/hero-careers.jpg"],
+  },
 };
 
 export default function CareersPage() {
@@ -41,11 +50,13 @@ export default function CareersPage() {
             </div>
             <div className="lg:col-span-6">
               <div className="overflow-hidden rounded-3xl border border-[var(--t-border)] bg-[var(--t-card)] p-2.5 shadow-lg">
-                <img
+                <Image
                   src="/images/heroes/hero-careers.jpg"
                   alt="Mentorix Dubai faculty and academic advisors collaborating"
                   width={1280}
                   height={720}
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 600px"
                   className="aspect-video w-full rounded-2xl object-cover"
                 />
               </div>

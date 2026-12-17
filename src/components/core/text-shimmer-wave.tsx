@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useMemo } from "react";
-import { motion, useReducedMotion, type Transition } from "framer-motion";
+import React, { useMemo, useRef } from "react";
+import { motion, useInView, useReducedMotion, type Transition } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 export type TextShimmerWaveProps = {
@@ -37,6 +37,9 @@ export function TextShimmerWave({
   transition,
 }: TextShimmerWaveProps) {
   const prefersReduced = useReducedMotion();
+  const rootRef = useRef<HTMLElement>(null);
+  const inView = useInView(rootRef, { amount: 0.1 });
+  const shouldAnimate = !prefersReduced && inView;
   const MotionComponent = useMemo(
     () => motion.create(Component),
     [Component]
@@ -73,6 +76,7 @@ export function TextShimmerWave({
 
   return (
     <MotionComponent
+      ref={rootRef}
       aria-label={children}
       className={cn(
         "relative inline-block [perspective:500px]",
@@ -115,18 +119,22 @@ export function TextShimmerWave({
                     rotateY: 0,
                     color: "var(--base-color)",
                   }}
-                  animate={{
-                    translateZ: [0, zDistance, 0],
-                    translateX: [0, xDistance, 0],
-                    translateY: [0, yDistance, 0],
-                    scale: [1, scaleDistance, 1],
-                    rotateY: [0, rotateYDistance, 0],
-                    color: [
-                      "var(--base-color)",
-                      "var(--base-gradient-color)",
-                      "var(--base-color)",
-                    ],
-                  }}
+                  animate={
+                    shouldAnimate
+                      ? {
+                          translateZ: [0, zDistance, 0],
+                          translateX: [0, xDistance, 0],
+                          translateY: [0, yDistance, 0],
+                          scale: [1, scaleDistance, 1],
+                          rotateY: [0, rotateYDistance, 0],
+                          color: [
+                            "var(--base-color)",
+                            "var(--base-gradient-color)",
+                            "var(--base-color)",
+                          ],
+                        }
+                      : undefined
+                  }
                   transition={{
                     duration,
                     repeat: Infinity,

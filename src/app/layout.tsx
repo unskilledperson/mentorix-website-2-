@@ -15,6 +15,25 @@ const THEME_INIT_SCRIPT = `(function(){try{var k='mentorix-theme-id';var v=local
   VALID_THEME_IDS
 )};if(v&&allowed.indexOf(v)!==-1){document.documentElement.setAttribute('data-theme',v);}}catch(e){}})();`;
 
+const ORGANIZATION_JSON_LD = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: siteConfig.name,
+  url: siteConfig.url,
+  email: siteConfig.email,
+  telephone: siteConfig.phone,
+  description: siteConfig.positioning,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Office No. 102, Block No. 1, Office Land Building, Al Karama",
+    addressLocality: "Dubai",
+    addressCountry: "AE",
+  },
+  sameAs: siteConfig.socialLinks
+    .map((s) => s.href)
+    .filter((href) => Boolean(href) && href.startsWith("http")),
+});
+
 const lexend = Lexend({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
@@ -50,6 +69,12 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     locale: "en_AE",
     type: "website",
+    images: ["/images/heroes/hero-services.jpg"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    description: siteConfig.positioning,
   },
 };
 
@@ -67,6 +92,10 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: ORGANIZATION_JSON_LD }}
+        />
       </head>
       <body className="min-h-screen flex flex-col bg-[var(--t-page-bg)] text-[var(--t-ink)]">
         <ThemeProvider>
