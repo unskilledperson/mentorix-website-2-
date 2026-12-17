@@ -78,12 +78,13 @@ export function ScrollVideoHero() {
       scrimRef.current.style.opacity = scrimOpacity;
     }
 
-    // 3. Glide hero headline/CTA copy gently upward & fade slightly during wide video reveal
+    // 3. Glide hero headline/CTA copy gently upward & fade completely so no clipped ghost text lingers
     if (copyLayerRef.current) {
-      const liftY = (p * -42).toFixed(2);
-      const copyOpacity = Math.max(0.18, 1 - p * 1.15).toFixed(3);
+      const liftY = (p * -18).toFixed(2);
+      const copyOpacity = Math.max(0, 1 - p * 2.4);
       copyLayerRef.current.style.transform = `translate3d(0, ${liftY}px, 0)`;
-      copyLayerRef.current.style.opacity = copyOpacity;
+      copyLayerRef.current.style.opacity = copyOpacity.toFixed(3);
+      copyLayerRef.current.style.pointerEvents = p > 0.45 ? "none" : "auto";
     }
 
     // 4. Bottom progress bar hairline driven purely via scaleX
@@ -115,7 +116,7 @@ export function ScrollVideoHero() {
 
     const measure = () => {
       const rect = el.getBoundingClientRect();
-      const headerOffset = window.innerWidth >= 1024 ? 136 : 114;
+      const headerOffset = window.innerWidth >= 1024 ? 136 : 118;
       const startY = rect.top + window.scrollY - headerOffset;
       const stickyViewportHeight = window.innerHeight - headerOffset;
       const span = Math.max(1, el.offsetHeight - stickyViewportHeight);
@@ -180,10 +181,10 @@ export function ScrollVideoHero() {
     <section
       ref={runwayRef}
       aria-label="Mentorix Institute Dubai Study Showcase"
-      className="relative h-[155svh] bg-[#0A152B] text-white overflow-x-clip sm:h-[168svh]"
+      className="relative h-[126svh] bg-[#0A152B] text-white overflow-x-clip sm:h-[140svh] lg:h-[168svh]"
     >
       {/* Full-Viewport Sticky Stage pinned below Dark Navy Header */}
-      <div className="sticky top-[114px] flex h-[calc(100svh-114px)] w-full flex-col justify-between overflow-hidden border-b border-[#2A4678] lg:top-[136px] lg:h-[calc(100svh-136px)]">
+      <div className="sticky top-[118px] flex h-[calc(100svh-118px)] w-full flex-col justify-between overflow-hidden border-b border-[#2A4678] lg:top-[136px] lg:h-[calc(100svh-136px)]">
         {/* Full-Size Background Animated Video of Learners Studying at Mentorix */}
         <div
           ref={videoWrapRef}
@@ -272,8 +273,30 @@ export function ScrollVideoHero() {
           </div>
         </div>
 
-        {/* Bottom Architectural Chapters, Stats & Lenis Video Progress Strip */}
-        <div className="relative z-10 border-t border-white/15 bg-[#0A152B]/80 backdrop-blur-md">
+        {/* Minimal Mobile Video Playback Control (No Chapter/Division Strip Below Video on Mobile) */}
+        <div className="relative z-10 flex items-center justify-start px-4 pb-3 lg:hidden">
+          <button
+            type="button"
+            onClick={togglePlay}
+            aria-label={isPlaying ? "Pause study reel video" : "Play study reel video"}
+            className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-full border border-white/20 bg-[#0A152B]/70 px-3 py-1 font-mono text-[11px] font-medium text-[#DCE8F5] backdrop-blur-md transition-colors hover:border-[#69BAF7] hover:text-white"
+          >
+            {isPlaying ? (
+              <>
+                <Pause className="h-3 w-3 text-[#E8544A]" aria-hidden="true" />
+                <span>Pause Video</span>
+              </>
+            ) : (
+              <>
+                <Play className="h-3 w-3 text-[#69BAF7]" aria-hidden="true" />
+                <span>Play Video</span>
+              </>
+            )}
+          </button>
+        </div>
+
+        {/* Desktop-Only Bottom Architectural Chapters, Stats & Lenis Video Progress Strip */}
+        <div className="relative z-10 hidden border-t border-white/15 bg-[#0A152B]/80 backdrop-blur-md lg:block">
           {/* Thin animated scroll progress bar */}
           <div
             aria-hidden="true"
