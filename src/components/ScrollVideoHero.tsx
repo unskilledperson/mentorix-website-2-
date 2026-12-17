@@ -223,15 +223,15 @@ export function ScrollVideoHero() {
           className="pointer-events-none absolute inset-0 will-change-opacity"
           style={{
             background:
-              "linear-gradient(105deg, color-mix(in srgb, var(--t-dark-band-deep) 92%, transparent) 0%, color-mix(in srgb, var(--t-dark-band-deep) 72%, transparent) 45%, color-mix(in srgb, var(--t-dark-band-deep) 34%, transparent) 100%)",
+              "linear-gradient(105deg, color-mix(in srgb, var(--t-dark-band-deep) 88%, transparent) 0%, color-mix(in srgb, var(--t-dark-band-deep) 58%, transparent) 44%, color-mix(in srgb, var(--t-dark-band-deep) 14%, transparent) 100%)",
           }}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-44"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-32"
           style={{
             background:
-              "linear-gradient(to top, var(--t-dark-band-deep), color-mix(in srgb, var(--t-dark-band-deep) 70%, transparent), transparent)",
+              "linear-gradient(to top, var(--t-dark-band-deep), color-mix(in srgb, var(--t-dark-band-deep) 55%, transparent), transparent)",
           }}
         />
 
