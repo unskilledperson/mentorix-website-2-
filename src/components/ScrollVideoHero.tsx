@@ -181,10 +181,10 @@ export function ScrollVideoHero() {
     <section
       ref={runwayRef}
       aria-label="Mentorix Institute Dubai Study Showcase"
-      className="relative h-[126svh] bg-[#0A152B] text-white overflow-x-clip sm:h-[140svh] lg:h-[168svh]"
+      className="relative h-[126svh] bg-[var(--t-dark-band-deep)] text-white overflow-x-clip sm:h-[140svh] lg:h-[168svh]"
     >
-      {/* Full-Viewport Sticky Stage pinned below Dark Navy Header */}
-      <div className="sticky top-[118px] flex h-[calc(100svh-118px)] w-full flex-col justify-between overflow-hidden border-b border-[#2A4678] lg:top-[136px] lg:h-[calc(100svh-136px)]">
+      {/* Full-Viewport Sticky Stage pinned below Dark Header */}
+      <div className="sticky top-[118px] flex h-[calc(100svh-118px)] w-full flex-col justify-between overflow-hidden border-b border-white/15 lg:top-[136px] lg:h-[calc(100svh-136px)]">
         {/* Full-Size Background Animated Video of Learners Studying at Mentorix */}
         <div
           ref={videoWrapRef}
@@ -208,18 +208,31 @@ export function ScrollVideoHero() {
         {/* Faint Architectural Blueprint Grid Over Video Edges */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(184,213,230,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(184,213,230,0.06)_1px,transparent_1px)] bg-[size:48px_48px]"
+          className="pointer-events-none absolute inset-0 opacity-20"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+          }}
         />
 
-        {/* Scroll-Reactive Midnight Navy Readability Scrim (clears dynamically as you scroll) */}
+        {/* Scroll-Reactive Scrim (inherits theme dark band & clears dynamically on scroll) */}
         <div
           ref={scrimRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(105deg,rgba(10,21,43,0.92)_0%,rgba(10,21,43,0.72)_45%,rgba(10,21,43,0.34)_100%)] will-change-opacity"
+          className="pointer-events-none absolute inset-0 will-change-opacity"
+          style={{
+            background:
+              "linear-gradient(105deg, color-mix(in srgb, var(--t-dark-band-deep) 92%, transparent) 0%, color-mix(in srgb, var(--t-dark-band-deep) 72%, transparent) 45%, color-mix(in srgb, var(--t-dark-band-deep) 34%, transparent) 100%)",
+          }}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#0A152B] via-[#0A152B]/70 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-44"
+          style={{
+            background:
+              "linear-gradient(to top, var(--t-dark-band-deep), color-mix(in srgb, var(--t-dark-band-deep) 70%, transparent), transparent)",
+          }}
         />
 
         {/* Main Hero Content Layer (Glides upward smoothly on Lenis scroll) */}
@@ -228,8 +241,8 @@ export function ScrollVideoHero() {
             ref={copyLayerRef}
             className="max-w-2xl will-change-[transform,opacity]"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#2A4678] bg-[#0F1E3C]/85 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#B8D5E6] backdrop-blur-md sm:px-3.5 sm:py-1.5 sm:text-[11px]">
-              <Sparkles className="h-3.5 w-3.5 text-[#E8544A]" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[var(--t-dark-band)]/85 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--t-dark-band-eyebrow)] backdrop-blur-md sm:px-3.5 sm:py-1.5 sm:text-[11px]">
+              <Sparkles className="h-3.5 w-3.5 text-[var(--t-dark-band-accent)]" aria-hidden="true" />
               Al Karama, Dubai · UAE Professionals &amp; Families
             </div>
 
@@ -237,7 +250,7 @@ export function ScrollVideoHero() {
               <HeroKineticHeadline onDark />
             </div>
 
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#DCE8F5] sm:mt-4 sm:text-base lg:text-lg">
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--t-dark-band-muted)] sm:mt-4 sm:text-base lg:text-lg">
               Inside Mentorix Institute, UAE professionals build hands-on mastery in
               trending AI, logistics &amp; analytics — while families navigate NRI
               admissions to India, online degrees, study abroad, and MOFA attestation.
@@ -246,27 +259,27 @@ export function ScrollVideoHero() {
             <div className="mt-4 flex flex-col gap-2.5 sm:mt-6 sm:flex-row sm:items-center sm:gap-3">
               <Link
                 href="/services/professional-corporate-ai"
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#E8544A] px-6 py-2.5 text-sm font-bold text-white shadow-lg transition-colors hover:bg-[#F26C63]"
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[var(--t-accent)] px-6 py-2.5 text-sm font-bold text-[var(--t-accent-fg)] shadow-lg transition-colors hover:bg-[var(--t-accent-hover)]"
               >
                 Explore Trending AI Courses
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/contact#enquiry-form"
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#69BAF7]/40 bg-[#0F1E3C]/80 px-6 py-2.5 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:border-[#69BAF7] hover:bg-[#1B315C]"
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-white/30 bg-[var(--t-dark-band)]/80 px-6 py-2.5 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:border-[var(--t-dark-band-accent)] hover:bg-[var(--t-dark-band-elevated)]"
               >
-                <CalendarCheck className="h-4 w-4 text-[#FF8E86]" aria-hidden="true" />
+                <CalendarCheck className="h-4 w-4 text-[var(--t-dark-band-accent)]" aria-hidden="true" />
                 Book Free Consultation
               </Link>
             </div>
 
-            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-semibold text-[#B8D5E6] sm:text-sm">
+            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-semibold text-[var(--t-dark-band-eyebrow)] sm:text-sm">
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-[#69BAF7]" aria-hidden="true" />
+                <CheckCircle2 className="h-4 w-4 text-[var(--t-dark-band-accent)]" aria-hidden="true" />
                 Evening &amp; Weekend UAE Cohorts
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-4 w-4 text-[#69BAF7]" aria-hidden="true" />
+                <CheckCircle2 className="h-4 w-4 text-[var(--t-dark-band-accent)]" aria-hidden="true" />
                 In-Centre &amp; Hybrid Online
               </span>
             </div>
@@ -279,16 +292,16 @@ export function ScrollVideoHero() {
             type="button"
             onClick={togglePlay}
             aria-label={isPlaying ? "Pause study reel video" : "Play study reel video"}
-            className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-full border border-white/20 bg-[#0A152B]/70 px-3 py-1 font-mono text-[11px] font-medium text-[#DCE8F5] backdrop-blur-md transition-colors hover:border-[#69BAF7] hover:text-white"
+            className="inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-full border border-white/20 bg-[var(--t-dark-band-deep)]/75 px-3 py-1 font-mono text-[11px] font-medium text-[var(--t-dark-band-muted)] backdrop-blur-md transition-colors hover:border-[var(--t-dark-band-accent)] hover:text-white"
           >
             {isPlaying ? (
               <>
-                <Pause className="h-3 w-3 text-[#E8544A]" aria-hidden="true" />
+                <Pause className="h-3 w-3 text-[var(--t-dark-band-accent)]" aria-hidden="true" />
                 <span>Pause Video</span>
               </>
             ) : (
               <>
-                <Play className="h-3 w-3 text-[#69BAF7]" aria-hidden="true" />
+                <Play className="h-3 w-3 text-[var(--t-dark-band-accent)]" aria-hidden="true" />
                 <span>Play Video</span>
               </>
             )}
@@ -296,7 +309,7 @@ export function ScrollVideoHero() {
         </div>
 
         {/* Desktop-Only Bottom Architectural Chapters, Stats & Lenis Video Progress Strip */}
-        <div className="relative z-10 hidden border-t border-white/15 bg-[#0A152B]/80 backdrop-blur-md lg:block">
+        <div className="relative z-10 hidden border-t border-white/15 bg-[var(--t-dark-band-deep)]/85 backdrop-blur-md lg:block">
           {/* Thin animated scroll progress bar */}
           <div
             aria-hidden="true"
@@ -304,7 +317,7 @@ export function ScrollVideoHero() {
           >
             <div
               ref={progressBarRef}
-              className="h-full w-full origin-left bg-[#E8544A] will-change-transform"
+              className="h-full w-full origin-left bg-[var(--t-accent)] will-change-transform"
               style={{ transform: "scaleX(0.04)" }}
             />
           </div>
@@ -324,14 +337,14 @@ export function ScrollVideoHero() {
                     <span
                       className={`inline-flex h-6 w-6 items-center justify-center rounded font-mono text-[10px] font-bold ${
                         isActive
-                          ? "bg-[#E8544A] text-white"
-                          : "border border-white/25 bg-white/10 text-[#B8D5E6]"
+                          ? "bg-[var(--t-accent)] text-[var(--t-accent-fg)]"
+                          : "border border-white/25 bg-white/10 text-[var(--t-dark-band-eyebrow)]"
                       }`}
                     >
                       {ch.code}
                     </span>
                     <div>
-                      <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#69BAF7]">
+                      <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--t-dark-band-accent)]">
                         {ch.label}
                       </p>
                       <p className="text-xs font-semibold text-white">{ch.title}</p>
@@ -341,37 +354,22 @@ export function ScrollVideoHero() {
               })}
             </div>
 
-            {/* Compact Mobile Chapter Indicator (Single Row) */}
-            <div className="flex min-w-0 flex-1 items-center gap-2.5 lg:hidden">
-              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded bg-[#E8544A] font-mono text-[10px] font-bold text-white">
-                {SCROLL_CHAPTERS[activeChapter].code}
-              </span>
-              <div className="min-w-0">
-                <p className="truncate font-mono text-[10px] uppercase tracking-wider text-[#69BAF7]">
-                  {SCROLL_CHAPTERS[activeChapter].label}
-                </p>
-                <p className="truncate text-xs font-semibold text-white">
-                  {SCROLL_CHAPTERS[activeChapter].title}
-                </p>
-              </div>
-            </div>
-
             {/* Right Controls: Video Pause/Play + Explore Scroll */}
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
               <button
                 type="button"
                 onClick={togglePlay}
                 aria-label={isPlaying ? "Pause study reel video" : "Play study reel video"}
-                className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#DCE8F5] transition-colors hover:border-[#69BAF7] hover:text-white sm:min-h-[38px] sm:px-3 sm:py-1.5"
+                className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--t-dark-band-muted)] transition-colors hover:border-[var(--t-dark-band-accent)] hover:text-white sm:min-h-[38px] sm:px-3 sm:py-1.5"
               >
                 {isPlaying ? (
                   <>
-                    <Pause className="h-3 w-3 text-[#E8544A]" aria-hidden="true" />
+                    <Pause className="h-3 w-3 text-[var(--t-dark-band-accent)]" aria-hidden="true" />
                     <span className="hidden sm:inline">Live Study Reel</span>
                   </>
                 ) : (
                   <>
-                    <Play className="h-3 w-3 text-[#69BAF7]" aria-hidden="true" />
+                    <Play className="h-3 w-3 text-[var(--t-dark-band-accent)]" aria-hidden="true" />
                     <span className="hidden sm:inline">Paused</span>
                   </>
                 )}
@@ -381,17 +379,17 @@ export function ScrollVideoHero() {
                 <button
                   type="button"
                   onClick={scrollPastHero}
-                  className="inline-flex min-h-[36px] cursor-pointer items-center gap-1 rounded-full border border-[#2A4678] bg-[#162A50] px-3 py-1 font-mono text-[11px] font-semibold text-[#B8D5E6] transition-colors hover:border-[#69BAF7] hover:text-white sm:min-h-[38px] sm:gap-1.5 sm:px-3.5 sm:py-1.5"
+                  className="inline-flex min-h-[36px] cursor-pointer items-center gap-1 rounded-full border border-white/25 bg-[var(--t-dark-band-elevated)] px-3 py-1 font-mono text-[11px] font-semibold text-[var(--t-dark-band-eyebrow)] transition-colors hover:border-[var(--t-dark-band-accent)] hover:text-white sm:min-h-[38px] sm:gap-1.5 sm:px-3.5 sm:py-1.5"
                 >
                   <span>Scroll</span>
-                  <ArrowDown className="h-3 w-3 text-[#E8544A]" aria-hidden="true" />
+                  <ArrowDown className="h-3 w-3 text-[var(--t-dark-band-accent)]" aria-hidden="true" />
                 </button>
               </div>
             </div>
           </div>
 
-          {/* Slim Midnight Stats Bar (Desktop Only — avoids cramped wrapping on mobile) */}
-          <dl className="hidden border-t border-white/10 bg-[#071022]/90 lg:block">
+          {/* Slim Desktop Stats Bar */}
+          <dl className="hidden border-t border-white/10 bg-[var(--t-dark-band-deep)]/95 lg:block">
             <div className="mx-auto grid max-w-7xl grid-cols-4 gap-x-6 px-6 py-2 pr-52">
               {siteConfig.stats.map((stat) => (
                 <div
@@ -401,7 +399,7 @@ export function ScrollVideoHero() {
                   <dd className="shrink-0 whitespace-nowrap font-display text-base font-bold text-white">
                     {stat.value}
                   </dd>
-                  <dt className="font-mono text-[10px] leading-tight uppercase tracking-wider text-[#B8D5E6]">
+                  <dt className="font-mono text-[10px] leading-tight uppercase tracking-wider text-[var(--t-dark-band-eyebrow)]">
                     {stat.label}
                   </dt>
                 </div>

@@ -18,8 +18,10 @@ export function HeroKineticHeadline({ onDark = false }: { onDark?: boolean }) {
   }, [prefersReduced]);
 
   const baseTextClass = onDark ? "text-white" : "text-[var(--t-hero-fg)]";
-  const accentTextClass = onDark ? "text-[#FF8E86]" : "text-[var(--t-accent-text)]";
-  const dotColorClass = onDark ? "text-[#E8544A]" : "text-[var(--t-accent)]";
+  const accentTextClass = onDark
+    ? "text-[var(--t-dark-band-accent)]"
+    : "text-[var(--t-accent-text)]";
+  const dotColorClass = onDark ? "text-[var(--t-accent)]" : "text-[var(--t-accent)]";
 
   return (
     <h1

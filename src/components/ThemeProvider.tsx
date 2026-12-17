@@ -19,6 +19,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<ThemeId>(DEFAULT_THEME);
 
   useEffect(() => {
+    const attr = document.documentElement.getAttribute("data-theme") as ThemeId | null;
+    if (attr && THEME_OPTIONS.some((opt) => opt.id === attr)) {
+      setThemeState(attr);
+      return;
+    }
     try {
       const saved = localStorage.getItem(STORAGE_KEY) as ThemeId | null;
       if (saved && THEME_OPTIONS.some((opt) => opt.id === saved)) {

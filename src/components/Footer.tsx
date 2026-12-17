@@ -20,18 +20,18 @@ export function Footer() {
                 className="h-10 w-auto object-contain sm:h-11"
               />
             </Link>
-            <p className="mt-2 text-xs font-medium text-[#B8D5E6]">
+            <p className="mt-2 text-xs font-medium text-[var(--t-dark-band-eyebrow)]">
               {siteConfig.tagline}
             </p>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#DCE8F5]">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[var(--t-dark-band-muted)]">
               {siteConfig.positioning}. Guiding working professionals, families, and
               organisations across Dubai and the UAE.
             </p>
-            <div className="mt-5 inline-flex items-center rounded-full border border-white/20 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-[#B8D5E6]">
+            <div className="mt-5 inline-flex items-center rounded-full border border-white/20 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-[var(--t-dark-band-eyebrow)]">
               “{siteConfig.coreBelief}”
             </div>
             <div className="mt-6">
-              <p className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-[#B8D5E6]">
+              <p className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--t-dark-band-eyebrow)]">
                 Follow &amp; Connect
               </p>
               <SocialLinks size="md" tone="footer" />
@@ -40,7 +40,7 @@ export function Footer() {
 
           {/* Explore Pages */}
           <div className="lg:col-span-2">
-            <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-[#B8D5E6]">
+            <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-[var(--t-dark-band-eyebrow)]">
               Explore
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -48,7 +48,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-flex items-center text-[#DCE8F5] transition-colors hover:text-[var(--t-accent)]"
+                    className="inline-flex items-center text-[var(--t-dark-band-muted)] transition-colors hover:text-[var(--t-dark-band-accent)]"
                   >
                     {link.label}
                   </Link>
@@ -59,7 +59,7 @@ export function Footer() {
 
           {/* 5 Core Divisions */}
           <div className="lg:col-span-3">
-            <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-[#B8D5E6]">
+            <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-[var(--t-dark-band-eyebrow)]">
               Our Divisions
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -67,9 +67,9 @@ export function Footer() {
                 <li key={div.slug}>
                   <Link
                     href={`/services/${div.slug}`}
-                    className="group inline-flex items-start gap-2 text-[#DCE8F5] transition-colors hover:text-[var(--t-accent)]"
+                    className="group inline-flex items-start gap-2 text-[var(--t-dark-band-muted)] transition-colors hover:text-[var(--t-dark-band-accent)]"
                   >
-                    <span className="font-mono text-xs font-semibold text-[var(--t-accent)]">
+                    <span className="font-mono text-xs font-semibold text-[var(--t-dark-band-accent)]">
                       {div.number}
                     </span>
                     <span>{div.title}</span>
@@ -81,28 +81,28 @@ export function Footer() {
 
           {/* Dubai Office Contact */}
           <div className="lg:col-span-3">
-            <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-[#B8D5E6]">
+            <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-[var(--t-dark-band-eyebrow)]">
               Dubai Campus &amp; Office
             </h2>
-            <ul className="mt-4 space-y-3 text-sm text-[#DCE8F5]">
+            <ul className="mt-4 space-y-3 text-sm text-[var(--t-dark-band-muted)]">
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--t-accent)]" aria-hidden="true" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--t-dark-band-accent)]" aria-hidden="true" />
                 <span>{siteConfig.address}</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-[var(--t-accent)]" aria-hidden="true" />
-                <a href={siteConfig.phoneHref} className="hover:text-[var(--t-accent)]">
+                <Phone className="h-4 w-4 shrink-0 text-[var(--t-dark-band-accent)]" aria-hidden="true" />
+                <a href={siteConfig.phoneHref} className="hover:text-[var(--t-dark-band-accent)]">
                   {siteConfig.phone}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-[var(--t-accent)]" aria-hidden="true" />
-                <a href={`mailto:${siteConfig.email}`} className="hover:text-[var(--t-accent)]">
+                <Mail className="h-4 w-4 shrink-0 text-[var(--t-dark-band-accent)]" aria-hidden="true" />
+                <a href={`mailto:${siteConfig.email}`} className="hover:text-[var(--t-dark-band-accent)]">
                   {siteConfig.email}
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--t-accent)]" aria-hidden="true" />
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--t-dark-band-accent)]" aria-hidden="true" />
                 <span>{siteConfig.workingHours}</span>
               </li>
             </ul>
@@ -118,12 +118,12 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-7 text-xs text-[#B8D5E6] sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-7 text-xs text-[var(--t-dark-band-eyebrow)] sm:flex-row sm:items-center">
           <p>
             © {siteConfig.established} {siteConfig.name}. All rights reserved. ·{" "}
             {siteConfig.domain}
           </p>
-          <p className="text-[#DCE8F5]">
+          <p className="text-[var(--t-dark-band-muted)]">
             Al Karama, Dubai, UAE · Established {siteConfig.established}
           </p>
         </div>

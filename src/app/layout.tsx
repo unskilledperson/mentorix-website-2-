@@ -7,7 +7,13 @@ import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { DEFAULT_THEME, THEME_OPTIONS } from "@/lib/themes";
 import { siteConfig } from "@/data/site";
+
+const VALID_THEME_IDS = THEME_OPTIONS.map((opt) => opt.id);
+const THEME_INIT_SCRIPT = `(function(){try{var k='mentorix-theme-id';var v=localStorage.getItem(k);var allowed=${JSON.stringify(
+  VALID_THEME_IDS
+)};if(v&&allowed.indexOf(v)!==-1){document.documentElement.setAttribute('data-theme',v);}}catch(e){}})();`;
 
 const lexend = Lexend({
   subsets: ["latin"],
@@ -55,9 +61,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="ice-coral"
+      data-theme={DEFAULT_THEME}
+      suppressHydrationWarning
       className={`${lexend.variable} ${newsreader.variable} ${sourceSans.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="min-h-screen flex flex-col bg-[var(--t-page-bg)] text-[var(--t-ink)]">
         <ThemeProvider>
           <SmoothScrollProvider />

@@ -45,8 +45,8 @@ export function TrendingCoursesCarousel() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-semibold text-[#B8D5E6]">
-              <Sparkles className="h-3.5 w-3.5 text-[var(--t-accent)]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-semibold text-[var(--t-dark-band-eyebrow)]">
+              <Sparkles className="h-3.5 w-3.5 text-[var(--t-dark-band-accent)]" aria-hidden="true" />
               Flagship Focus · 10 Career Courses in UAE
             </span>
             <h2
@@ -55,7 +55,7 @@ export function TrendingCoursesCarousel() {
             >
               <TextShimmerWave
                 as="span"
-                className="[--base-color:#E8F2FA] [--base-gradient-color:#5EB1EF]"
+                className="[--base-color:var(--t-dark-band-muted)] [--base-gradient-color:var(--t-dark-band-accent)]"
                 duration={1.35}
                 spread={1}
                 zDistance={1}
@@ -65,7 +65,7 @@ export function TrendingCoursesCarousel() {
                 Trending AI & Corporate Courses
               </TextShimmerWave>
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#DCE8F5] sm:text-lg">
+            <p className="mt-3 text-base leading-relaxed text-[var(--t-dark-band-muted)] sm:text-lg">
               Click the side previews, use the progress bars below, or let the showcase
               glide through all 10 high-demand UAE skill programmes.
             </p>
@@ -76,16 +76,16 @@ export function TrendingCoursesCarousel() {
               type="button"
               onClick={() => setPauseOnHover((prev) => !prev)}
               aria-pressed={!pauseOnHover}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-[var(--t-accent)]"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-[var(--t-dark-band-accent)]"
             >
               {pauseOnHover ? (
                 <>
-                  <Pause className="h-3.5 w-3.5 text-[var(--t-accent)]" aria-hidden="true" />
+                  <Pause className="h-3.5 w-3.5 text-[var(--t-dark-band-accent)]" aria-hidden="true" />
                   Pause on Hover: On
                 </>
               ) : (
                 <>
-                  <Play className="h-3.5 w-3.5 text-[var(--t-accent)]" aria-hidden="true" />
+                  <Play className="h-3.5 w-3.5 text-[var(--t-dark-band-accent)]" aria-hidden="true" />
                   Continuous Autoplay
                 </>
               )}

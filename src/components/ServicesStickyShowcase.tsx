@@ -27,32 +27,32 @@ function getToneClasses(tone: CardSurfaceTone, isActive: boolean) {
     return {
       card: `bg-[var(--t-dark-band)] text-white ${
         isActive
-          ? "border-[#69BAF7]/80 shadow-[0_-10px_28px_rgba(10,21,43,0.18),0_20px_42px_rgba(10,21,43,0.34)]"
+          ? "border-[var(--t-dark-band-accent)] shadow-[0_-10px_28px_rgba(10,21,43,0.18),0_20px_42px_rgba(10,21,43,0.34)]"
           : "border-white/20 shadow-[0_-6px_18px_rgba(10,21,43,0.14),0_14px_30px_rgba(10,21,43,0.26)]"
       }`,
       badgeNum: isActive
         ? "bg-[var(--t-accent)] text-[var(--t-accent-fg)]"
         : "bg-white/15 text-white border border-white/25",
-      eyebrow: "text-[#B8D5E6]",
+      eyebrow: "text-[var(--t-dark-band-eyebrow)]",
       heading: "text-white",
-      body: "text-[#DCE8F5]",
+      body: "text-[var(--t-dark-band-muted)]",
       watermark: "text-white/[0.05]",
-      modePill: "border-white/20 bg-white/10 text-[#DCE8F5]",
-      modeIcon: "text-[#69BAF7]",
+      modePill: "border-white/20 bg-white/10 text-[var(--t-dark-band-muted)]",
+      modeIcon: "text-[var(--t-dark-band-accent)]",
       courseBoxWrap: "border-white/15 bg-white/[0.04]",
       courseTile:
-        "border-white/20 bg-white/[0.08] hover:border-[#69BAF7]/65 hover:bg-white/[0.13]",
-      courseTrack: "bg-white/15 text-[#B8D5E6]",
-      courseDuration: "text-[#B8D5E6]/85",
+        "border-white/20 bg-white/[0.08] hover:border-[var(--t-dark-band-accent)] hover:bg-white/[0.13]",
+      courseTrack: "bg-white/15 text-[var(--t-dark-band-eyebrow)]",
+      courseDuration: "text-[var(--t-dark-band-eyebrow)]/85",
       courseTitle: "text-white",
       divider: "border-white/15",
-      outcomeText: "text-[#DCE8F5]",
-      outcomeIcon: "text-[#69BAF7]",
+      outcomeText: "text-[var(--t-dark-band-muted)]",
+      outcomeIcon: "text-[var(--t-dark-band-accent)]",
       primaryBtn:
         "bg-[var(--t-accent)] text-[var(--t-accent-fg)] hover:bg-[var(--t-accent-hover)]",
       secondaryBtn:
-        "border-white/25 bg-white/10 text-white hover:border-[#69BAF7] hover:bg-white/15",
-      extraLink: "text-[#B8D5E6] hover:text-white",
+        "border-white/25 bg-white/10 text-white hover:border-[var(--t-dark-band-accent)] hover:bg-white/15",
+      extraLink: "text-[var(--t-dark-band-eyebrow)] hover:text-white",
     };
   }
 

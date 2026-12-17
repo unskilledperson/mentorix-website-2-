@@ -146,13 +146,13 @@ export default function HomePage() {
           <div className="rounded-3xl bg-[var(--t-dark-band)] p-8 text-white shadow-lg sm:p-12">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
               <div className="max-w-2xl">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#B8D5E6]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--t-dark-band-eyebrow)]">
                   {siteConfig.tagline}
                 </p>
                 <h2 className="mt-2 font-display text-3xl font-bold sm:text-4xl">
                   Ready to Build Your Next Skill or Admission Milestone?
                 </h2>
-                <p className="mt-3 text-base text-[#DCE8F5]">
+                <p className="mt-3 text-base text-[var(--t-dark-band-muted)]">
                   Speak directly with an advisor in Al Karama, Dubai or online — for
                   corporate AI upskilling, logistics training, NRI India admissions,
                   online degrees, study abroad, tuition, or attestation.

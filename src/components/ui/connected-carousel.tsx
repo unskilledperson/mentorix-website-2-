@@ -756,7 +756,7 @@ export function CalendlyCarousel({
                 aria-label={`Course ${idx + 1}: ${item.stat}`}
                 tabIndex={isSelected ? 0 : -1}
                 className={cn(
-                  "h-[8px] rounded-[3px] overflow-hidden border-0 p-0 cursor-pointer transition-[width] duration-300 ease-out outline-none focus-visible:ring-2 focus-visible:ring-[#69BAF7]",
+                  "h-[8px] rounded-[3px] overflow-hidden border-0 p-0 cursor-pointer transition-[width] duration-300 ease-out outline-none focus-visible:ring-2 focus-visible:ring-[var(--t-dark-band-accent)]",
                   isSelected
                     ? "w-[72px] sm:w-[80px] bg-white/25"
                     : "w-[8px] bg-white/30 hover:bg-white/55"
