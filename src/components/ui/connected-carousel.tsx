@@ -637,7 +637,8 @@ export function CalendlyCarousel({
                       alt={item.alt || item.author}
                       src={item.defaultImage}
                       fill
-                      sizes="(max-width: 767px) 90px, 120px"
+                      sizes="(max-width: 767px) 750px, 828px"
+                      quality={85}
                       loading={Math.abs(offset) <= 1 ? "eager" : "lazy"}
                       draggable={false}
                       style={{ objectFit: "cover" }}
@@ -726,7 +727,8 @@ export function CalendlyCarousel({
                         alt={item.alt || item.author}
                         src={item.selectedImage}
                         fill
-                        sizes="(max-width: 767px) 340px, 330px"
+                        sizes="(max-width: 767px) 640px, 1080px"
+                        quality={90}
                         loading={isActive || Math.abs(offset) <= 1 ? "eager" : "lazy"}
                         draggable={false}
                         style={{ objectFit: "cover" }}
