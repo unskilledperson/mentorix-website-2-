@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
@@ -19,6 +18,7 @@ import { siteConfig } from "@/data/site";
 import { serviceDivisions } from "@/data/services";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { SocialLinks } from "@/components/SocialLinks";
+import { MentorixLineDrawLogo } from "@/components/MentorixLineDrawLogo";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -89,21 +89,7 @@ export function Navbar() {
 
       {/* Main nav bar (slightly taller box size) */}
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6 sm:py-[18px]">
-        <Link
-          href="/"
-          className="flex shrink-0 items-center rounded-lg py-1 pr-2 transition-opacity hover:opacity-90"
-          aria-label="Mentorix Institute Home"
-        >
-          <Image
-            src="/images/mentorix-logo-light.png"
-            alt="Mentorix Institute"
-            width={220}
-            height={50}
-            priority
-            sizes="(max-width: 640px) 176px, 220px"
-            className="h-10 w-auto object-contain sm:h-12"
-          />
-        </Link>
+        <MentorixLineDrawLogo />
 
         {/* Desktop navigation */}
         <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
