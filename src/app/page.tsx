@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Quote } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
   alternates: {
@@ -11,6 +11,8 @@ import { siteConfig } from "@/data/site";
 import { ScrollVideoHero } from "@/components/ScrollVideoHero";
 import { TrendingCoursesCarousel } from "@/components/TrendingCoursesCarousel";
 import { ServicesStickyShowcase } from "@/components/ServicesStickyShowcase";
+import { MentorixAdvantagePillars } from "@/components/MentorixAdvantagePillars";
+import { LearnerStoriesMarquee } from "@/components/LearnerStoriesMarquee";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { Reveal } from "@/components/MotionPrimitives";
 
@@ -57,78 +59,11 @@ export default function HomePage() {
       {/* 4. Lenis Sticky Showcase for Five Specialist Divisions */}
       <ServicesStickyShowcase />
 
-      {/* 5. The Mentorix Advantage */}
-      <section className="bg-[var(--t-card)] py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--t-accent-text)]">
-              The Mentorix Advantage
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[var(--t-ink)] sm:text-4xl">
-              Learn. Apply. Qualify. Advance
-              <span className="text-[var(--t-accent)]">.</span>
-            </h2>
-          </div>
+      {/* 5. The Mentorix Advantage (Expanding Horizontal Accordion Pillars) */}
+      <MentorixAdvantagePillars />
 
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {siteConfig.advantages.map((item) => (
-              <Reveal key={item.number}>
-                <div className="h-full rounded-2xl border border-[var(--t-border)] bg-[var(--t-surface-soft)] p-6 transition-colors hover:border-[var(--t-accent)]">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--t-dark-band)] font-mono text-xs font-bold text-white">
-                    {item.number}
-                  </span>
-                  <h3 className="mt-4 font-display text-lg font-bold text-[var(--t-ink)]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--t-muted)]">
-                    {item.description}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Testimonials */}
-      <section className="bg-[var(--t-page-bg)] py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--t-accent-text)]">
-              Learner &amp; Parent Stories
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[var(--t-ink)] sm:text-4xl">
-              Trusted Across Dubai &amp; the GCC
-            </h2>
-          </div>
-
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-            {siteConfig.testimonials.map((item) => (
-              <Reveal key={item.name}>
-                <figure className="flex h-full flex-col justify-between rounded-2xl border border-[var(--t-border)] bg-[var(--t-card)] p-6 shadow-xs">
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <Quote className="h-6 w-6 text-[var(--t-accent)]" aria-hidden="true" />
-                      <span className="rounded-full bg-[var(--t-surface)] px-3 py-1 text-xs font-semibold text-[var(--t-ink)]">
-                        {item.category}
-                      </span>
-                    </div>
-                    <blockquote className="mt-4 text-base leading-relaxed text-[var(--t-ink)]">
-                      “{item.quote}”
-                    </blockquote>
-                  </div>
-                  <figcaption className="mt-5 border-t border-[var(--t-border)] pt-4">
-                    <p className="font-display text-sm font-bold text-[var(--t-ink)]">
-                      {item.name}
-                    </p>
-                    <p className="text-xs text-[var(--t-muted)]">{item.role}</p>
-                  </figcaption>
-                </figure>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 6. Learner & Parent Stories (Dual Counter-Moving GPU Marquee) */}
+      <LearnerStoriesMarquee />
 
       {/* 7. FAQ Section */}
       <section className="bg-[var(--t-card)] py-16 sm:py-20">
