@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 import { siteConfig } from "@/data/site";
 import { ScrollVideoHero } from "@/components/ScrollVideoHero";
 import { TrendingCoursesCarousel } from "@/components/TrendingCoursesCarousel";
-import { ServicesStickyShowcase } from "@/components/ServicesStickyShowcase";
+import { ServicesCardDealSection } from "@/components/ServicesCardDealSection";
 import { MentorixAdvantagePillars } from "@/components/MentorixAdvantagePillars";
 import { LearnerStoriesMarquee } from "@/components/LearnerStoriesMarquee";
 import { FaqAccordion } from "@/components/FaqAccordion";
@@ -56,8 +56,8 @@ export default function HomePage() {
       {/* 3. Connected Carousel for 10 Trending AI & Corporate Courses */}
       <TrendingCoursesCarousel />
 
-      {/* 4. Lenis Sticky Showcase for Five Specialist Divisions */}
-      <ServicesStickyShowcase />
+      {/* 4. 3D Scroll-Dealt Cards Deck for Six Core Divisions */}
+      <ServicesCardDealSection />
 
       {/* 5. The Mentorix Advantage (Expanding Horizontal Accordion Pillars) */}
       <MentorixAdvantagePillars />

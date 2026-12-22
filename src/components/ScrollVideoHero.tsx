@@ -198,8 +198,8 @@ export function ScrollVideoHero() {
             loop
             muted
             playsInline
-            preload="metadata"
-            poster="/images/heroes/hero-services.jpg"
+            preload="none"
+            poster="/images/heroes/hero-video-poster.webp"
             aria-label="Professionals and students studying together in Mentorix Institute Dubai"
             className="h-full w-full object-cover object-center"
           >
