@@ -75,8 +75,8 @@ const CARDS: DealCard[] = DECK_DIVISIONS.map((item) => ({
   href: item.href,
   content: (
     <div className="flex h-full w-full flex-col overflow-hidden border border-white/15 bg-[var(--deal-bg,var(--t-card))] text-[var(--deal-ink,var(--t-ink))] [container-type:size]">
-      {/* Photographic Header Slice */}
-      <div className="relative h-[50%] w-full shrink-0 overflow-hidden bg-[var(--t-dark-band)]">
+      {/* Photographic Header Slice (42% height so card body + Explore Pathway breathe cleanly) */}
+      <div className="relative h-[42%] w-full shrink-0 overflow-hidden bg-[var(--t-dark-band)]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={item.image}
@@ -90,35 +90,37 @@ const CARDS: DealCard[] = DECK_DIVISIONS.map((item) => ({
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/10"
         />
-        <div className="absolute inset-x-[4.5cqw] top-[4cqw] flex items-center justify-between gap-2">
-          <span className="inline-flex h-[7.5cqw] min-h-[24px] items-center rounded-full bg-[var(--t-dark-band)]/95 px-[3cqw] font-mono text-[clamp(10px,3.2cqw,12px)] font-bold text-white ring-1 ring-white/20">
+        <div className="absolute inset-x-[4.5cqw] top-[3.6cqw] flex items-center justify-between gap-2">
+          <span className="inline-flex h-[7cqw] min-h-[22px] items-center rounded-full bg-[var(--t-dark-band)]/95 px-[2.8cqw] font-mono text-[clamp(10px,3cqw,12px)] font-bold text-white ring-1 ring-white/20">
             {item.number}
           </span>
-          <span className="inline-flex items-center rounded-full bg-black/75 px-[3cqw] py-[1.2cqw] text-[clamp(9px,2.9cqw,11px)] font-semibold text-white ring-1 ring-white/15">
+          <span className="inline-flex items-center rounded-full bg-black/75 px-[2.8cqw] py-[1cqw] text-[clamp(9px,2.7cqw,11px)] font-semibold text-white ring-1 ring-white/15">
             {item.tag}
           </span>
         </div>
       </div>
 
-      {/* Card Body (responds cleanly to --deal-bg / --deal-ink light flood) */}
-      <div className="flex flex-1 flex-col justify-between p-[4.8cqw]">
-        <div>
-          <h3 className="font-display text-[clamp(14px,5.1cqw,20px)] font-bold leading-[1.18] tracking-tight">
+      {/* Card Body (58% height with generous bottom pad & crisp Explore Pathway CTA row) */}
+      <div className="flex min-h-0 flex-1 flex-col justify-between px-[5cqw] pb-[4.5cqw] pt-[3.8cqw]">
+        <div className="min-h-0">
+          <h3 className="font-display text-[clamp(13px,4.5cqw,18.5px)] font-bold leading-[1.16] tracking-tight">
             {item.title}
           </h3>
-          <p className="mt-[2cqw] line-clamp-2 text-[clamp(11px,3.3cqw,13px)] leading-[1.38] text-[var(--deal-mute,var(--t-muted))]">
+          <p className="mt-[1.8cqw] line-clamp-2 text-[clamp(10.5px,3.2cqw,13px)] leading-[1.35] text-[var(--deal-mute,var(--t-muted))]">
             {item.summary}
           </p>
         </div>
 
-        <div className="mt-[2cqw] flex items-center justify-between border-t border-current/12 pt-[2.8cqw]">
-          <span className="text-[clamp(11px,3.3cqw,13px)] font-semibold tracking-tight">
+        <div className="mt-[2.4cqw] flex shrink-0 items-center justify-between border-t border-current/15 pt-[2.8cqw]">
+          <span className="text-[clamp(11px,3.5cqw,13.5px)] font-bold tracking-tight">
             Explore Pathway
           </span>
-          <ArrowRight
-            aria-hidden="true"
-            className="h-[clamp(13px,3.8cqw,16px)] w-[clamp(13px,3.8cqw,16px)] transition-transform duration-200 group-hover:translate-x-1"
-          />
+          <span className="inline-flex h-[6.8cqw] w-[6.8cqw] min-h-[24px] min-w-[24px] items-center justify-center rounded-full bg-current/10 transition-transform duration-200 group-hover:translate-x-1">
+            <ArrowRight
+              aria-hidden="true"
+              className="h-[3.6cqw] w-[3.6cqw] min-h-[13px] min-w-[13px]"
+            />
+          </span>
         </div>
       </div>
     </div>
@@ -159,14 +161,14 @@ export function ServicesCardDealSection() {
       <CardDeal
         cards={CARDS}
         columns={3}
-        aspect={0.76}
+        aspect={0.82}
         radius={22}
         length={2.75}
         tint="var(--t-accent)"
         tintInk="var(--t-accent-fg)"
         curl={95}
-        headroom={0.21}
-        footroom={0.07}
+        headroom={0.2}
+        footroom={0.05}
         className="bg-[var(--t-dark-band-deep)] text-white"
       >
         {/* Theme-Adaptive Deep Backdrop & Radial Light Bloom */}
