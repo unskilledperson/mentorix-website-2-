@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 
 export type DealCard = {
@@ -40,8 +40,6 @@ type Props = {
   className?: string;
 };
 
-const SEG = 18; // 18 smooth hinged strips on desktop; mobile uses single-plane 3D tilt for 60fps
-const HALF = SEG / 2;
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
@@ -90,53 +88,11 @@ function Face({ card }: { card: DealCard }) {
   );
 }
 
-/** One strip of a card: its slice of the face, and the next strip hinged on its far edge. */
-function Strip({ card, side, k }: { card: DealCard; side: 1 | -1; k: number }) {
-  const a = side > 0 ? 0.5 + k / SEG : 0.5 - (k + 1) / SEG;
-  const b = 1 - a - 1 / SEG;
-  // Each strip overlaps its neighbours by a pixel, so no hairline shows between them.
-  const pct = (v: number) => `calc(${(v * 100).toFixed(3)}% - 1px)`;
-  const turn =
-    side > 0
-      ? `rotateY(calc(var(--r) * ${k === 0 ? 0.5 : 1}deg))`
-      : `rotateY(calc(var(--l) * ${k === 0 ? -0.5 : -1}deg))`;
-  return (
-    <div
-      className="absolute top-0 h-full [transform-style:preserve-3d]"
-      style={{
-        width: k === 0 ? `${100 / SEG}%` : "100%",
-        ...(side > 0
-          ? { left: k === 0 ? "50%" : "100%", transformOrigin: "0 50%" }
-          : { right: k === 0 ? "50%" : "100%", transformOrigin: "100% 50%" }),
-        transform: turn,
-      }}
-    >
-      <div
-        className="absolute top-0 h-full overflow-hidden"
-        style={{
-          left: `${(-a * SEG * 100).toFixed(3)}%`,
-          width: `${SEG * 100}%`,
-          borderRadius: "var(--radius)",
-          clipPath: `inset(0 ${pct(b)} 0 ${pct(a)})`,
-        }}
-      >
-        <Face card={card} />
-      </div>
-      {k + 1 < HALF && (
-        <div className="absolute inset-0 [transform-style:preserve-3d]">
-          <Strip card={card} side={side} k={k + 1} />
-        </div>
-      )}
-    </div>
-  );
-}
-
 /**
  * Cards dealt into a grid on the wind. As you scroll, one card after another rises from the lower corner on its
- * side of the grid, nearly edge on, turned and curled on its inner edge like a sheet of paper, tinted by the light,
- * filling with the light as it rises, then untwists and flattens into its cell, and the light drains out of it
- * with a soft curved edge as the next one lands. The light behind the grid grows as the cards land and, once they're down, follows the pointer,
- * glowing through the gaps between them.
+ * side of the grid, steeply tilted in 3D, tinted by the light and filling with it as it rises, then untwists and
+ * flattens into its cell as the light drains out with a soft curved edge. Uses a unified single-plane 3D
+ * surface across all screen sizes so desktop renders at 60fps without strip tearing or compositor gaps.
  */
 export function CardDeal({
   cards,
@@ -154,8 +110,6 @@ export function CardDeal({
 }: Props) {
   const section = useRef<HTMLElement>(null);
   const panel = useRef<HTMLDivElement>(null);
-  const [showStrips, setShowStrips] = useState(false);
-  const showStripsRef = useRef(false);
   const settings = useRef({
     columns,
     aspect,
@@ -167,23 +121,6 @@ export function CardDeal({
   useEffect(() => {
     settings.current = { columns, aspect, length, curl, headroom, footroom };
   });
-
-  useEffect(() => {
-    const mqWidth = window.matchMedia("(min-width: 640px)");
-    const mqMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => {
-      const active = mqWidth.matches && !mqMotion.matches;
-      showStripsRef.current = active;
-      setShowStrips(active);
-    };
-    update();
-    mqWidth.addEventListener("change", update);
-    mqMotion.addEventListener("change", update);
-    return () => {
-      mqWidth.removeEventListener("change", update);
-      mqMotion.removeEventListener("change", update);
-    };
-  }, []);
 
   useEffect(() => {
     const sec = section.current!;
@@ -255,7 +192,7 @@ export function CardDeal({
       const target = reduced
         ? 1
         : clamp(-rect.top / Math.max(1, rect.height - H));
-      P = P < 0 ? target : P + (target - P) * (1 - Math.exp(-dt * 7));
+      P = P < 0 ? target : P + (target - P) * (1 - Math.exp(-dt * 12));
       pane.style.setProperty("--p", P.toFixed(4));
 
       const START = 0.04;
@@ -289,18 +226,9 @@ export function CardDeal({
         const rz = -s * 58 * v ** 1.2;
         el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
         el.style.visibility = t <= 0 ? "hidden" : "visible";
+        el.style.pointerEvents = t > 0.65 ? "auto" : "none";
 
-        const bend = reduced || !showStripsRef.current ? 0 : curl * (1 - t) ** 1.2;
-        const inner = bend / HALF;
-        const outer = (bend * 0.08) / HALF;
-        const flat = !showStripsRef.current || bend < 0.25;
-        const stripsEl = el.children[0] as HTMLElement;
-        const flatEl = el.children[1] as HTMLElement;
-        stripsEl.style.visibility = flat ? "hidden" : "";
-        flatEl.style.visibility = flat ? "" : "hidden";
-        flatEl.style.pointerEvents = flat ? "auto" : "none";
-        el.style.setProperty("--r", (s < 0 ? inner : outer).toFixed(3));
-        el.style.setProperty("--l", (s < 0 ? outer : inner).toFixed(3));
+        const bend = reduced ? 0 : curl * (1 - t) ** 1.2;
         const face =
           Math.cos((ry * Math.PI) / 180) * Math.cos((rx * Math.PI) / 180);
         el.style.setProperty("--sh", (0.35 * (1 - face * face)).toFixed(3));
@@ -425,22 +353,10 @@ export function CardDeal({
               className="group absolute top-0 left-0 will-change-transform [transform-style:preserve-3d]"
               style={{ visibility: "hidden" }}
             >
-              {/* Bent, desktop uses 12 hinged strips; phones stay lightweight single-plane 3D */}
-              <div
-                data-strips
-                className="pointer-events-none absolute inset-0 [transform-style:preserve-3d]"
-              >
-                {showStrips && (
-                  <>
-                    <Strip card={card} side={1} k={0} />
-                    <Strip card={card} side={-1} k={0} />
-                  </>
-                )}
-              </div>
               <div
                 data-flat
                 className="absolute inset-0 overflow-hidden"
-                style={{ borderRadius: "var(--radius)", visibility: "hidden" }}
+                style={{ borderRadius: "var(--radius)" }}
               >
                 {card.href ? (
                   <Link
