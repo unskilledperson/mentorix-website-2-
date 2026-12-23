@@ -6,7 +6,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { MentorixAdvisorWidget } from "@/components/MentorixAdvisorWidget";
 import { DEFAULT_THEME, THEME_OPTIONS } from "@/lib/themes";
 import { siteConfig } from "@/data/site";
 
@@ -111,7 +111,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
-          <WhatsAppFloat />
+          <MentorixAdvisorWidget />
         </ThemeProvider>
       </body>
     </html>
