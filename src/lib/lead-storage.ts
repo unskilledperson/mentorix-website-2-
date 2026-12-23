@@ -58,16 +58,30 @@ async function dispatchToResend(
   return true;
 }
 
+function escapeSheetFormulaPrefix(value: unknown): unknown {
+  if (typeof value !== "string") return value;
+  const trimmed = value.trim();
+  // Prevent Google Sheets / Excel from parsing +971... or leading 0/+/-/= as formulas (#ERROR!)
+  if (/^[=+\-@]/.test(trimmed) || /^0\d+$/.test(trimmed)) {
+    return `'${trimmed}`;
+  }
+  return value;
+}
+
 async function dispatchToWebhook(
   payload: Record<string, unknown>
 ): Promise<boolean> {
   const webhookUrl = process.env.CRM_WEBHOOK_URL;
   if (!webhookUrl) return false;
 
+  const sheetSafePayload = Object.fromEntries(
+    Object.entries(payload).map(([k, v]) => [k, escapeSheetFormulaPrefix(v)])
+  );
+
   const res = await fetch(webhookUrl, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
+    body: JSON.stringify(sheetSafePayload),
     signal: AbortSignal.timeout(8000),
   });
   if (!res.ok) {
