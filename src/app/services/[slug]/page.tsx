@@ -59,7 +59,7 @@ export default async function ServiceDivisionDetailPage({
             className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--t-accent-text)] hover:underline"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            All 5 Divisions
+            All {serviceDivisions.length} Divisions
           </Link>
 
           <div className="mt-6 grid items-center gap-10 lg:grid-cols-12">

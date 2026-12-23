@@ -8,15 +8,15 @@ import {
   type CarouselItem,
 } from "@/components/ui/connected-carousel";
 import { TextShimmerWave } from "@/components/core/text-shimmer-wave";
-import { serviceDivisions } from "@/data/services";
+import { getTrendingCarouselCourses } from "@/data/services";
 
 export function TrendingCoursesCarousel() {
   const [pauseOnHover, setPauseOnHover] = useState(true);
-  const division = serviceDivisions[0];
+  const courses = useMemo(() => getTrendingCarouselCourses(), []);
 
   const carouselItems: CarouselItem[] = useMemo(
     () =>
-      division.courses.map((course, idx) => {
+      courses.map((course, idx) => {
         const imgPath =
           course.image || `/images/courses/course-${idx + 1}.jpg`;
         return {
@@ -29,12 +29,12 @@ export function TrendingCoursesCarousel() {
           selectedImage: imgPath,
           alt: `${course.title} — Mentorix Institute Dubai`,
           ctaHref: `/contact?division=${encodeURIComponent(
-            division.title
+            course.divisionTitle
           )}&programme=${encodeURIComponent(course.title)}#enquiry-form`,
           ctaLabel: "Enquire for This Course",
         };
       }),
-    [division.courses, division.title]
+    [courses]
   );
 
   return (

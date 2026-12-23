@@ -7,12 +7,12 @@ import { siteConfig } from "@/data/site";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about Mentorix Institute in Al Karama, Dubai — our vision, mission, principles, and five specialist divisions serving UAE professionals and students.",
+    "Learn about Mentorix Institute in Al Karama, Dubai — our vision, mission, principles, and six specialist divisions serving UAE professionals and students.",
   alternates: { canonical: "/about" },
   openGraph: {
     title: "About Us | Mentorix Institute",
     description:
-      "Learn about Mentorix Institute in Al Karama, Dubai — our vision, mission, principles, and five specialist divisions.",
+      "Learn about Mentorix Institute in Al Karama, Dubai — our vision, mission, principles, and six specialist divisions.",
     url: "/about",
     images: ["/images/heroes/hero-about.jpg"],
   },
@@ -118,11 +118,12 @@ export default function AboutPage() {
           <div className="mt-14 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--t-border)] bg-[var(--t-surface-soft)] p-6 sm:p-8">
             <div>
               <h2 className="font-display text-2xl font-bold text-[var(--t-ink)]">
-                Explore Our Five Specialist Divisions
+                Explore Our Six Specialist Divisions
               </h2>
               <p className="mt-1 text-sm text-[var(--t-muted)]">
-                See how our corporate AI training, NRI &amp; online admissions, study abroad,
-                tuition, and attestation teams work together.
+                See how our corporate AI, logistics &amp; supply chain, university admissions
+                &amp; distance education, language &amp; study abroad, school tuition, and
+                attestation teams work together.
               </p>
             </div>
             <Link

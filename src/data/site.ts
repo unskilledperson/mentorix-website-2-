@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Mentorix Institute",
   tagline: "Where Potential Meets Purpose",
   positioning:
-    "Your Global Education & Career Partner — Trending AI & Corporate Training | NRI & Online Admissions | Study Abroad | School Tuition | Attestation & Equivalency",
+    "Your Global Education & Career Partner — Trending AI & Corporate Training | Logistics & Supply Chain | University Admissions & Distance Education | Language & Study Abroad | School Tuition | Attestation",
   domain: "www.mentorixinstitute.com",
   url: "https://www.mentorixinstitute.com",
   established: "2026",
@@ -109,8 +109,8 @@ export const siteConfig = {
     },
   ],
   stats: [
-    { value: "5", label: "Specialist Divisions" },
-    { value: "22+", label: "Flagship Programmes" },
+    { value: "6", label: "Specialist Divisions" },
+    { value: "24+", label: "Flagship Programmes" },
     { value: "20+", label: "Global & NRI University Destinations" },
     { value: "Al Karama", label: "Dubai Campus & Hybrid Online" },
   ],

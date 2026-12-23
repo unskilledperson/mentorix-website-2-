@@ -59,7 +59,7 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* 5 Core Divisions */}
+          {/* 6 Specialist Divisions */}
           <div className="lg:col-span-3">
             <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-[var(--t-dark-band-eyebrow)]">
               Our Divisions

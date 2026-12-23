@@ -13,7 +13,7 @@ export default function NotFound() {
         </h1>
         <p className="mt-3 text-base text-[var(--t-muted)]">
           The page you requested may have moved. Return to Mentorix Institute Home or
-          browse our five specialist divisions.
+          browse our six specialist divisions.
         </p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Link

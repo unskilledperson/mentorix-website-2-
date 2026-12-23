@@ -19,9 +19,11 @@ export interface ServiceDivision {
   isFlagship?: boolean;
   headline: string;
   focus: string;
+  deckSummary: string;
   description: string;
   deliveryModes: string[];
   image: string;
+  deckImage: string;
   imageAlt: string;
   outcomes: string[];
   courses: CourseItem[];
@@ -32,15 +34,23 @@ export const serviceDivisions: ServiceDivision[] = [
     number: "01",
     slug: "professional-corporate-ai",
     shortTitle: "Corporate & AI",
-    title: "Professional, Corporate & Trending AI Courses",
-    badge: "Flagship UAE Focus",
+    title: "Trending Professional & Corporate Courses",
+    badge: "Flagship · UAE Career Focus",
     isFlagship: true,
-    headline: "10 Industry-Focused AI, Tech, Management & Finance Tracks for UAE Professionals",
-    focus: "Generative AI, Power BI, Python ML, Cybersecurity, Cloud, MERN, Agile, Marketing, Logistics & UAE VAT Accounting",
+    headline: "Industry-Focused AI, Tech, Management & Finance Tracks for UAE Professionals",
+    focus:
+      "Generative AI, Power BI, Python ML, Cybersecurity, AWS/Azure, MERN, Agile, Marketing & UAE VAT",
+    deckSummary:
+      "Generative AI, Power BI, Python ML, Cybersecurity, AWS/Azure, MERN & UAE VAT in evening/weekend cohorts.",
     description:
-      "Designed specifically for working professionals, managers, and corporate teams across Dubai and the UAE. Every programme focuses on immediate workplace impact across 10 trending career tracks — delivered in flexible evening, weekend, live online, or corporate on-site cohorts.",
-    deliveryModes: ["Evening & Weekend Batches", "Corporate On-Site Dubai", "Live Hybrid Online"],
+      "Designed specifically for working professionals, managers, and corporate teams across Dubai and the UAE. Every programme focuses on immediate workplace impact across high-demand tech, management, marketing, and finance tracks — delivered in flexible evening, weekend, live online, or corporate on-site cohorts.",
+    deliveryModes: [
+      "Evening & Weekend Batches",
+      "Corporate On-Site Dubai",
+      "Live Hybrid Online",
+    ],
     image: "/images/ai-corporate-training.jpg",
+    deckImage: "/images/deck/div-1.webp",
     imageAlt: "Modern AI and corporate training workflows for UAE professionals",
     outcomes: [
       "Master high-demand UAE workplace skills from Generative AI & Power BI to AWS/Azure and UAE VAT compliance",
@@ -177,25 +187,9 @@ export const serviceDivisions: ServiceDivision[] = [
         ],
       },
       {
-        id: "logistics-supply-chain-management",
-        title: "Logistics & Supply Chain Management",
-        track: "09 · Logistics",
-        format: "In-Centre / Live Online",
-        duration: "6–8 Weeks · Evening / Weekend",
-        audience: "Supply Chain Staff, Freight Coordinators & Operations Leads",
-        image: "/images/courses/course-9.jpg",
-        summary:
-          "Warehouse & Inventory Management, Freight Forwarding & Cargo Operations, and Supply Chain Planning & Analytics built for the UAE trade hub.",
-        highlights: [
-          "Warehouse & Inventory Management systems",
-          "Freight Forwarding, Incoterms & Cargo Ops",
-          "Supply Chain Planning & Analytics",
-        ],
-      },
-      {
         id: "accounting-tally-quickbooks-uae-vat",
         title: "Accounting with Tally, QuickBooks & UAE VAT",
-        track: "10 · Finance & Tax",
+        track: "09 · Finance & Tax",
         format: "In-Centre / Hybrid",
         duration: "6 Weeks · Evening / Weekend",
         audience: "Accountants, Bookkeepers & SME Finance Staff in UAE",
@@ -212,17 +206,102 @@ export const serviceDivisions: ServiceDivision[] = [
   },
   {
     number: "02",
+    slug: "logistics-supply-chain",
+    shortTitle: "Logistics & Supply Chain",
+    title: "Logistics & Supply Chain Training",
+    badge: "Operations & Trade",
+    headline: "Practical Warehouse, Freight & Supply Chain Mastery for the UAE Hub",
+    focus:
+      "Warehouse & inventory management, freight forwarding, Incoterms & supply chain planning",
+    deckSummary:
+      "Warehouse & inventory management, freight forwarding, Incoterms & supply chain planning built for the UAE hub.",
+    description:
+      "Built around Dubai's role as a premier global logistics and re-export gateway. Designed for warehouse supervisors, freight coordinators, procurement officers, and career switchers across Jebel Ali, Dubai South, DAFZA, and the wider GCC.",
+    deliveryModes: [
+      "Evening & Weekend Batches",
+      "Corporate On-Site Dubai",
+      "Live Hybrid Online",
+    ],
+    image: "/images/heroes/home-2-logistics.jpg",
+    deckImage: "/images/deck/div-2.webp",
+    imageAlt:
+      "UAE port operations and automated supply chain warehouse training",
+    outcomes: [
+      "Manage end-to-end warehouse receiving, slotting, cycle counts, and ERP inventory workflows",
+      "Coordinate air, sea, and land shipments with accurate Incoterms 2020 and UAE customs documentation",
+      "Apply demand forecasting, KPI dashboards, and procurement analytics to lower transit delays and costs",
+    ],
+    courses: [
+      {
+        id: "warehouse-inventory-management",
+        title: "Warehouse & Inventory Management",
+        track: "Operations & WMS",
+        format: "In-Centre / Live Online",
+        duration: "5 Weeks · Evening / Weekend",
+        audience: "Warehouse Supervisors, Storekeepers & 3PL Coordinators",
+        image: "/images/courses/course-9.jpg",
+        summary:
+          "Practical inventory control, Warehouse Management Systems (WMS), ABC/FIFO slotting, cold-chain standards, and UAE 3PL hub accuracy workflows.",
+        highlights: [
+          "WMS inbound, putaway, picking & dispatch workflows",
+          "Safety stock calculations, ABC analysis & cycle counting",
+          "Health, safety & KPI audits for Dubai 3PL facilities",
+        ],
+      },
+      {
+        id: "freight-forwarding-cargo-operations",
+        title: "Freight Forwarding & Cargo Operations",
+        track: "Global Trade & Customs",
+        format: "In-Centre / Live Online",
+        duration: "6 Weeks · Evening / Weekend",
+        audience: "Freight Coordinators, Export/Import Staff & Logistics Aspirants",
+        summary:
+          "End-to-end sea, air, and GCC land cargo operations covering Incoterms 2020, Bills of Lading, Air Waybills, LCL/FCL consolidation, and customs clearance.",
+        highlights: [
+          "Incoterms 2020 cost & risk allocation mastery",
+          "Shipping docs: BL, AWB, COO, packing lists & invoices",
+          "Dubai Trade / customs workflows & container routing",
+        ],
+      },
+      {
+        id: "supply-chain-planning-analytics",
+        title: "Supply Chain Planning & Analytics",
+        track: "Planning & Procurement",
+        format: "In-Centre / Corporate",
+        duration: "6 Weeks · Flexible",
+        audience: "Supply Chain Analysts, Procurement & Operations Managers",
+        summary:
+          "Sales & Operations Planning (S&OP), supplier evaluation, lead-time modelling, and Excel/BI supply chain KPI dashboards for GCC distribution networks.",
+        highlights: [
+          "Demand forecasting & replenishment modelling",
+          "Vendor sourcing, negotiation & SLA scorecards",
+          "OTIF, landed-cost & inventory turnover analytics",
+        ],
+      },
+    ],
+  },
+  {
+    number: "03",
     slug: "nri-online-admissions",
-    shortTitle: "NRI & Online Degrees",
-    title: "NRI Admissions to India & Online University Admissions",
+    shortTitle: "Admissions & Online",
+    title: "University Admissions & Distance Education",
     badge: "India & Global Online",
     headline: "Transparent NRI Pathways to India & Accredited Online Degrees",
-    focus: "NRI quota admissions in India + flexible accredited online degrees for UAE professionals",
+    focus:
+      "NRI / CIWG quota admissions in India + accredited online & distance degrees for UAE professionals",
+    deckSummary:
+      "NRI / CIWG quota admissions to top Indian institutions & flexible accredited online Bachelor's and Master's degrees.",
     description:
-      "Whether your family is planning undergraduate admissions in India under the NRI/CIWG quota or you are a working professional in the UAE pursuing an accredited online Bachelor's or Master's degree, our advisors guide every step from university shortlisting to enrolment.",
-    deliveryModes: ["1-on-1 Advisory (Dubai / Online)", "End-to-End Application Handling", "Document Readiness Check"],
+      "Whether your family is planning undergraduate admissions in India under the NRI/CIWG quota or you are a working professional in the UAE pursuing an accredited online or distance Bachelor's or Master's degree, our advisors guide every step from university shortlisting to enrolment.",
+    deliveryModes: [
+      "1-on-1 Advisory (Dubai / Online)",
+      "End-to-End Application Handling",
+      "Document Readiness Check",
+    ],
     image: "/images/heroes/hero-div-nri.jpg",
-    imageAlt: "NRI admissions to India and accredited online university pathways",
+    deckImage: "/images/deck/div-3.webp",
+    imageAlt:
+      "University admissions to India and accredited online degree pathways",
     outcomes: [
       "Clarity on NRI / CIWG / PIO eligibility, cutoffs, and seat allocations across India",
       "Enrolment into accredited online degrees from 20+ partner countries without leaving your job",
@@ -247,12 +326,12 @@ export const serviceDivisions: ServiceDivision[] = [
       {
         id: "online-distance-degrees",
         title: "Accredited Online & Distance University Enrolment",
-        track: "Online Degrees",
+        track: "Online & Distance",
         format: "Advisory + University Enrolment",
         duration: "2–4 Year Degree Pathways",
         audience: "UAE Working Professionals Seeking Career Progression",
         summary:
-          "Structured guidance on accredited online BBA, BCom, MBA, MSc, and specialised degrees from recognised universities in India, UK, Europe, and beyond.",
+          "Structured guidance on accredited online and distance BBA, BCom, MBA, MSc, and specialised degrees from recognised universities in India, UK, Europe, and beyond.",
         highlights: [
           "Accreditation & UAE MOE equivalency pre-check",
           "Flexible self-paced or live-weekend degree comparison",
@@ -277,17 +356,25 @@ export const serviceDivisions: ServiceDivision[] = [
     ],
   },
   {
-    number: "03",
+    number: "04",
     slug: "study-abroad-languages",
     shortTitle: "Study Abroad",
-    title: "Study Abroad & Language Training",
-    badge: "Global Destinations",
+    title: "Language Training & Study Abroad",
+    badge: "Exam Prep & Visas",
     headline: "Language Confidence & Complete Overseas Study Support",
-    focus: "UK, USA, Canada, Australia & Europe admissions + IELTS, TOEFL, PTE, OET & European languages",
+    focus:
+      "UK, USA, Canada, Australia & Europe admissions + IELTS, TOEFL, PTE, OET & modern languages",
+    deckSummary:
+      "UK, USA, Canada, Australia & Europe university admissions plus IELTS, TOEFL, PTE, OET, Arabic, French & German.",
     description:
       "Prepare for international classrooms and global careers with structured language training and end-to-end overseas admissions support. From achieving your target IELTS band to visa filing and pre-departure orientation, Mentorix stays with you until arrival.",
-    deliveryModes: ["Small-Group & 1-on-1 Coaching", "Weekly Mock Assessments", "Full Visa & Pre-Departure Support"],
+    deliveryModes: [
+      "Small-Group & 1-on-1 Coaching",
+      "Weekly Mock Assessments",
+      "Full Visa & Pre-Departure Support",
+    ],
     image: "/images/heroes/hero-div-abroad.jpg",
+    deckImage: "/images/deck/div-4.webp",
     imageAlt: "International study abroad destinations and language coaching",
     outcomes: [
       "Target-score exam coaching across IELTS, TOEFL, PTE, and OET",
@@ -301,7 +388,8 @@ export const serviceDivisions: ServiceDivision[] = [
         track: "Study Abroad",
         format: "End-to-End Advisory",
         duration: "Intake-Based (Sep / Jan / May)",
-        audience: "Students & Graduates Targeting UK, USA, Canada, Australia & Europe",
+        audience:
+          "Students & Graduates Targeting UK, USA, Canada, Australia & Europe",
         summary:
           "Country and course selection, university applications, offer management, student visa documentation, accommodation guidance, and pre-departure briefings.",
         highlights: [
@@ -343,18 +431,27 @@ export const serviceDivisions: ServiceDivision[] = [
     ],
   },
   {
-    number: "04",
+    number: "05",
     slug: "school-tuition",
     shortTitle: "Tuition (7–12)",
     title: "School Tuition Support (Grades 7–12)",
-    badge: "British, IB, CBSE, ICSE, US",
+    badge: "Grades 7–12 · All Boards",
     headline: "Confident Learners, Measurable Exam Readiness",
-    focus: "Personalised tutoring across British (IGCSE/A-Level), IB, American, CBSE & ICSE curricula",
+    focus:
+      "Personalised tutoring across British (IGCSE/A-Level), IB, American, CBSE & ICSE curricula",
+    deckSummary:
+      "Personalised 1-on-1 & small-group coaching in Maths, Sciences & English for British (IGCSE/A-Level), IB & CBSE.",
     description:
       "Subject specialists support Grades 7–12 students in building strong conceptual foundations, exam technique, time management, and independent study habits — connecting seamlessly with our University Admissions team for senior students.",
-    deliveryModes: ["1-on-1 Personalised", "Small Focused Groups", "In-Centre Al Karama & Online"],
+    deliveryModes: [
+      "1-on-1 Personalised",
+      "Small Focused Groups",
+      "In-Centre Al Karama & Online",
+    ],
     image: "/images/hero-pathway.jpg",
-    imageAlt: "Structured academic tuition pathway for Grades 7 to 12 students",
+    deckImage: "/images/deck/div-5.webp",
+    imageAlt:
+      "Structured academic tuition pathway for Grades 7 to 12 students",
     outcomes: [
       "Stronger subject grades in Mathematics, Sciences, English & Business",
       "Structured past-paper mastery for IGCSE, A-Level, IB, CBSE & ICSE boards",
@@ -409,17 +506,25 @@ export const serviceDivisions: ServiceDivision[] = [
     ],
   },
   {
-    number: "05",
+    number: "06",
     slug: "attestation-equivalency",
     shortTitle: "Attestation",
-    title: "Attestation & Equivalency Services",
+    title: "Attestation & Equivalency",
     badge: "MOFA & UAE MOE",
     headline: "Dependable Verification & Recognition for Your Credentials",
-    focus: "MOFA attestation, UAE Ministry of Education degree equivalency & embassy legalisation",
+    focus:
+      "MOFA attestation, UAE Ministry of Education degree equivalency & embassy legalisation",
+    deckSummary:
+      "End-to-end certificate verification, embassy legalisation, MOFA attestation & UAE MOE degree equivalency filing.",
     description:
       "Relocating to the UAE, applying for a Golden Visa, switching employers, or enrolling in higher studies requires documents to be properly verified. Our specialists manage MOFA attestation, embassy legalisation, and UAE Ministry of Education degree equivalency accurately and without delays.",
-    deliveryModes: ["Document Pre-Audit", "End-to-End Processing", "Al Karama Drop-Off & Updates"],
+    deliveryModes: [
+      "Document Pre-Audit",
+      "End-to-End Processing",
+      "Al Karama Drop-Off & Updates",
+    ],
     image: "/images/global-admissions.jpg",
+    deckImage: "/images/deck/div-6.webp",
     imageAlt: "UAE document attestation and degree equivalency services",
     outcomes: [
       "Accurate handling of academic, commercial, and personal certificates",
@@ -490,4 +595,52 @@ export function getAllCoursesWithDivision() {
       divisionShortTitle: division.shortTitle,
     }))
   );
+}
+
+export interface TrendingCourseEntry extends CourseItem {
+  divisionTitle: string;
+  divisionSlug: string;
+}
+
+/**
+ * All 10 Trending AI & Corporate Career Courses displayed in the homepage carousel,
+ * keeping course #9 Logistics mapped cleanly to Division 02 (Logistics & Supply Chain Training).
+ */
+export function getTrendingCarouselCourses(): TrendingCourseEntry[] {
+  const corporate = serviceDivisions[0];
+  const logistics = serviceDivisions[1];
+
+  const firstEight = corporate.courses.slice(0, 8).map((c) => ({
+    ...c,
+    divisionTitle: corporate.title,
+    divisionSlug: corporate.slug,
+  }));
+
+  const logisticsOverview: TrendingCourseEntry = {
+    id: "logistics-supply-chain-management",
+    title: "Logistics & Supply Chain Management",
+    track: "09 · Logistics",
+    format: "In-Centre / Live Online",
+    duration: "6–8 Weeks · Evening / Weekend",
+    audience: "Supply Chain Staff, Freight Coordinators & Operations Leads",
+    image: "/images/courses/course-9.jpg",
+    summary:
+      "Warehouse & Inventory Management, Freight Forwarding & Cargo Operations, and Supply Chain Planning & Analytics built for the UAE trade hub.",
+    highlights: [
+      "Warehouse & Inventory Management systems",
+      "Freight Forwarding, Incoterms & Cargo Ops",
+      "Supply Chain Planning & Analytics",
+    ],
+    divisionTitle: logistics.title,
+    divisionSlug: logistics.slug,
+  };
+
+  const vatCourse = {
+    ...corporate.courses[8],
+    track: "10 · Finance & Tax",
+    divisionTitle: corporate.title,
+    divisionSlug: corporate.slug,
+  };
+
+  return [...firstEight, logisticsOverview, vatCourse];
 }

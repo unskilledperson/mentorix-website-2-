@@ -3,83 +3,18 @@
 import { useEffect, useRef } from "react";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { CardDeal, type DealCard } from "@/components/ui/card-deal";
+import { serviceDivisions } from "@/data/services";
 
-interface DivisionDeckItem {
-  number: string;
-  tag: string;
-  title: string;
-  summary: string;
-  image: string;
-  href: string;
-}
-
-const DECK_DIVISIONS: DivisionDeckItem[] = [
-  {
-    number: "01",
-    tag: "Flagship · UAE Career Focus",
-    title: "Trending Professional & Corporate Courses",
-    summary:
-      "Generative AI, Power BI, Python ML, Cybersecurity, AWS/Azure, MERN & UAE VAT in evening/weekend cohorts.",
-    image: "/images/deck/div-1.webp",
-    href: "/services/professional-corporate-ai",
-  },
-  {
-    number: "02",
-    tag: "Operations & Trade",
-    title: "Logistics & Supply Chain Training",
-    summary:
-      "Warehouse & inventory management, freight forwarding, Incoterms & supply chain planning built for the UAE hub.",
-    image: "/images/deck/div-2.webp",
-    href: "/services/professional-corporate-ai",
-  },
-  {
-    number: "03",
-    tag: "India & Global Online",
-    title: "University Admissions & Distance Education",
-    summary:
-      "NRI / CIWG quota admissions to top Indian institutions & flexible accredited online Bachelor's and Master's degrees.",
-    image: "/images/deck/div-3.webp",
-    href: "/services/nri-online-admissions",
-  },
-  {
-    number: "04",
-    tag: "Exam Prep & Visas",
-    title: "Language Training & Study Abroad",
-    summary:
-      "UK, USA, Canada, Australia & Europe university admissions plus IELTS, TOEFL, PTE, OET, Arabic, French & German.",
-    image: "/images/deck/div-4.webp",
-    href: "/services/study-abroad-languages",
-  },
-  {
-    number: "05",
-    tag: "Grades 7–12 · All Boards",
-    title: "School Tuition Support (Grades 7–12)",
-    summary:
-      "Personalised 1-on-1 & small-group coaching in Maths, Sciences & English for British (IGCSE/A-Level), IB & CBSE.",
-    image: "/images/deck/div-5.webp",
-    href: "/services/school-tuition",
-  },
-  {
-    number: "06",
-    tag: "MOFA & UAE MOE",
-    title: "Attestation & Equivalency",
-    summary:
-      "End-to-end certificate verification, embassy legalisation, MOFA attestation & UAE MOE degree equivalency filing.",
-    image: "/images/deck/div-6.webp",
-    href: "/services/attestation-equivalency",
-  },
-];
-
-const CARDS: DealCard[] = DECK_DIVISIONS.map((item) => ({
-  label: `${item.number} ${item.title} — ${item.summary}`,
-  href: item.href,
+const CARDS: DealCard[] = serviceDivisions.map((item) => ({
+  label: `${item.number} ${item.title} — ${item.deckSummary}`,
+  href: `/services/${item.slug}`,
   content: (
     <div className="flex h-full w-full flex-col overflow-hidden border border-white/15 bg-[var(--deal-bg,var(--t-card))] text-[var(--deal-ink,var(--t-ink))] [container-type:size]">
       {/* Photographic Header Slice (42% height so card body + Explore Pathway breathe cleanly) */}
       <div className="relative h-[42%] w-full shrink-0 overflow-hidden bg-[var(--t-dark-band)]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={item.image}
+          src={item.deckImage}
           alt=""
           aria-hidden="true"
           loading="lazy"
@@ -95,7 +30,7 @@ const CARDS: DealCard[] = DECK_DIVISIONS.map((item) => ({
             {item.number}
           </span>
           <span className="inline-flex items-center rounded-full bg-black/75 px-[2.8cqw] py-[1cqw] text-[clamp(9px,2.7cqw,11px)] font-semibold text-white ring-1 ring-white/15">
-            {item.tag}
+            {item.badge}
           </span>
         </div>
       </div>
@@ -107,7 +42,7 @@ const CARDS: DealCard[] = DECK_DIVISIONS.map((item) => ({
             {item.title}
           </h3>
           <p className="mt-[1.8cqw] line-clamp-2 text-[clamp(10.5px,3.2cqw,13px)] leading-[1.35] text-[var(--deal-mute,var(--t-muted))]">
-            {item.summary}
+            {item.deckSummary}
           </p>
         </div>
 
@@ -139,10 +74,10 @@ export function ServicesCardDealSection() {
     const observer = new IntersectionObserver(
       (entries) => {
         if (!entries[0]?.isIntersecting) return;
-        DECK_DIVISIONS.forEach((item) => {
+        serviceDivisions.forEach((item) => {
           const img = new window.Image();
           img.decoding = "async";
-          img.src = item.image;
+          img.src = item.deckImage;
         });
         observer.disconnect();
       },

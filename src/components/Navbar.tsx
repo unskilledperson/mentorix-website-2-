@@ -136,14 +136,14 @@ export function Navbar() {
                       >
                         <div className="mb-2 flex items-center justify-between px-2.5 pt-1">
                           <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--t-accent-text)]">
-                            5 Priority Divisions
+                            6 Specialist Divisions
                           </span>
                           <Link
                             href="/services"
                             onClick={() => setServicesOpen(false)}
                             className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--t-ink)] hover:text-[var(--t-accent-text)]"
                           >
-                            All 22 Programmes
+                            All 24 Programmes
                             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                           </Link>
                         </div>

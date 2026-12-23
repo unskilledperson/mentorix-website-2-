@@ -129,7 +129,9 @@ export function ServicesAnimatedList() {
                             href={`/services/${div.slug}`}
                             className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--t-dark-band)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--t-accent)] hover:text-[var(--t-accent-fg)]"
                           >
-                            Full {div.shortTitle} Page
+                            {div.courses.length > 6
+                              ? `All ${div.courses.length} ${div.shortTitle} Courses`
+                              : `Full ${div.shortTitle} Page`}
                             <ArrowRight className="h-4 w-4" aria-hidden="true" />
                           </Link>
                           <Link
