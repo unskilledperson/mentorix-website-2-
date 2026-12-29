@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { InnerPageHero } from "@/components/InnerPageHero";
 import { ServicesAnimatedList } from "@/components/ServicesAnimatedList";
 import { CoursesFilterExplorer } from "@/components/CoursesFilterExplorer";
 
@@ -20,38 +20,15 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-      {/* Hero with Unique Services Image */}
-      <section className="border-b border-[var(--t-border)] bg-[var(--t-hero-bg)] py-14 text-[var(--t-hero-fg)] sm:py-18">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <span className="inline-flex rounded-full border border-[var(--t-border)] bg-[var(--t-card)] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--t-accent-text)]">
-                Six Specialist Divisions
-              </span>
-              <h1 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
-                Career-First AI, Logistics &amp; Global Education Services
-              </h1>
-              <p className="mt-4 text-base leading-relaxed text-[var(--t-hero-muted)] sm:text-lg">
-                Expand any of our 6 updated divisions below to view included courses,
-                delivery schedules, and outcomes — or filter all 24 programmes by keyword.
-              </p>
-            </div>
-            <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-3xl border border-[var(--t-border)] bg-[var(--t-card)] p-2.5 shadow-lg">
-                <Image
-                  src="/images/heroes/hero-services.jpg"
-                  alt="Professionals collaborating on AI, cloud, and logistics analytics courses in Dubai"
-                  width={1280}
-                  height={720}
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 600px"
-                  className="aspect-video w-full rounded-2xl object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Full-bleed Left-Negative-Space Hero */}
+      <InnerPageHero
+        breadcrumbLabel="Services"
+        eyebrow="Six Specialist Divisions"
+        title="Career-First AI, Logistics & Global Education Services"
+        imageSrc="/images/heroes/hero-services.jpg"
+        imageAlt="Professionals collaborating on AI, cloud, and logistics analytics courses in Dubai"
+        description="Expand any of our 6 updated divisions below to view included courses, delivery schedules, and outcomes — or filter all 24 programmes by keyword."
+      />
 
       <section className="bg-[var(--t-card)] py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">

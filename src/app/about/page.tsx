@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight, Compass, Target, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/data/site";
+import { InnerPageHero } from "@/components/InnerPageHero";
+import { AcademicPartnersSection } from "@/components/AcademicPartnersSection";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -21,50 +22,32 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      {/* Hero with Unique About Image */}
-      <section className="border-b border-[var(--t-border)] bg-[var(--t-hero-bg)] py-14 text-[var(--t-hero-fg)] sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <span className="inline-flex rounded-full border border-[var(--t-border)] bg-[var(--t-card)] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--t-accent-text)]">
-                About Mentorix Institute
-              </span>
-              <h1 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
-                One Institution for Career Mastery &amp; Global Education
-              </h1>
-              <p className="mt-4 text-lg leading-relaxed text-[var(--t-hero-muted)]">
-                Based in Al Karama, Dubai, Mentorix Institute serves working professionals,
-                corporate teams, students, and NRI families across the UAE and GCC. Founded in{" "}
-                {siteConfig.established}, our institution brings practical AI, logistics &amp;
-                corporate upskilling together with transparent university admissions,
-                tuition, and credential services.
-              </p>
-              <div className="mt-6 rounded-2xl border border-[var(--t-border)] bg-[var(--t-card)] p-5 text-[var(--t-ink)]">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--t-accent-text)]">
-                  Our Core Belief
-                </p>
-                <p className="mt-1 font-display text-xl font-bold">
-                  “{siteConfig.coreBelief}”
-                </p>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-3xl border border-[var(--t-border)] bg-[var(--t-card)] p-2.5 shadow-lg">
-                <Image
-                  src="/images/heroes/hero-about.jpg"
-                  alt="Mentorix Institute leadership and educators in Dubai campus"
-                  width={1280}
-                  height={720}
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 600px"
-                  className="aspect-video w-full rounded-2xl object-cover"
-                />
-              </div>
-            </div>
-          </div>
+      {/* Full-bleed Left-Negative-Space Hero */}
+      <InnerPageHero
+        breadcrumbLabel="About Us"
+        eyebrow="About Mentorix Institute"
+        title="One Institution for Career Mastery & Global Education"
+        imageSrc="/images/heroes/hero-about.jpg"
+        imageAlt="Mentorix Institute leadership and educators collaborating around plans in Dubai"
+        description={
+          <>
+            Based in Al Karama, Dubai, Mentorix Institute serves working professionals,
+            corporate teams, students, and NRI families across the UAE and GCC. Founded in{" "}
+            {siteConfig.established}, our institution brings practical AI, logistics &amp;
+            corporate upskilling together with transparent university admissions,
+            tuition, and credential services.
+          </>
+        }
+      >
+        <div className="rounded-2xl border border-white/15 bg-[color-mix(in_srgb,var(--t-dark-band-elevated)_84%,transparent)] p-5 text-[var(--t-dark-band-fg)] shadow-lg backdrop-blur-md">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--t-dark-band-accent)]">
+            Our Core Belief
+          </p>
+          <p className="mt-1 font-display text-xl font-bold text-[var(--t-dark-band-fg)]">
+            “{siteConfig.coreBelief}”
+          </p>
         </div>
-      </section>
+      </InnerPageHero>
 
       {/* Vision, Mission, Principles */}
       <section className="bg-[var(--t-card)] py-16 sm:py-20">
@@ -136,6 +119,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* Official Academic Partners */}
+      <AcademicPartnersSection id="about-academic-partners" />
     </>
   );
 }

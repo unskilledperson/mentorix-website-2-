@@ -14,6 +14,7 @@ import { ServicesCardDealSection } from "@/components/ServicesCardDealSection";
 import { MentorixAdvantagePillars } from "@/components/MentorixAdvantagePillars";
 import { LearnerStoriesMarquee } from "@/components/LearnerStoriesMarquee";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { AcademicPartnersSection } from "@/components/AcademicPartnersSection";
 import { Reveal } from "@/components/MotionPrimitives";
 
 export default function HomePage() {
@@ -52,6 +53,9 @@ export default function HomePage() {
           </Reveal>
         </div>
       </section>
+
+      {/* 2.5. Official Academic Partners */}
+      <AcademicPartnersSection />
 
       {/* 3. Connected Carousel for 10 Trending AI & Corporate Courses */}
       <TrendingCoursesCarousel />

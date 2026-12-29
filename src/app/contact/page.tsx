@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { InnerPageHero } from "@/components/InnerPageHero";
 import { Suspense } from "react";
 import { Phone, Mail, MapPin, Clock, MessageCircle } from "lucide-react";
 import { siteConfig } from "@/data/site";
@@ -24,38 +24,14 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <section className="border-b border-[var(--t-border)] bg-[var(--t-hero-bg)] py-14 text-[var(--t-hero-fg)] sm:py-18">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <span className="inline-flex rounded-full border border-[var(--t-border)] bg-[var(--t-card)] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--t-accent-text)]">
-                Contact Mentorix Institute
-              </span>
-              <h1 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">
-                Begin Your Journey with Honest, Practical Guidance
-              </h1>
-              <p className="mt-4 text-base leading-relaxed text-[var(--t-hero-muted)] sm:text-lg">
-                Visit our Al Karama office in Dubai, call us, or request a callback for
-                corporate AI &amp; logistics training, NRI &amp; online university
-                admissions, study abroad, tuition, or attestation.
-              </p>
-            </div>
-            <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-3xl border border-[var(--t-border)] bg-[var(--t-card)] p-2.5 shadow-lg">
-                <Image
-                  src="/images/heroes/hero-contact.jpg"
-                  alt="Mentorix Institute Al Karama Dubai consultation lounge"
-                  width={1280}
-                  height={720}
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 600px"
-                  className="aspect-video w-full rounded-2xl object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <InnerPageHero
+        breadcrumbLabel="Contact"
+        eyebrow="Contact Mentorix Institute"
+        title="Begin Your Journey with Honest, Practical Guidance"
+        imageSrc="/images/heroes/hero-contact.jpg"
+        imageAlt="Mentorix Institute counselor welcoming a student and parent in Al Karama Dubai consultation lounge"
+        description="Visit our Al Karama office in Dubai, call us, or request a callback for corporate AI & logistics training, NRI & online university admissions, study abroad, tuition, or attestation."
+      />
 
       <section className="bg-[var(--t-card)] py-16">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12">

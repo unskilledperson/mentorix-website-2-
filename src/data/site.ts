@@ -184,4 +184,23 @@ export const siteConfig = {
         "Our office is located at Office No. 102, Block No. 1, Office Land Building, Al Karama, Dubai, UAE. You can book a free in-person or online consultation Monday to Saturday, 9:00 AM – 6:00 PM GST, or message us on WhatsApp at +971 50 435 2021.",
     },
   ],
+  academicPartners: [
+    {
+      id: "g-tec-education",
+      name: "G-TEC Education",
+      relationship: "Official Academic Partner",
+      badge: "ISO-Certified Global Training Network",
+      logo: "/images/partners/gtec-education.webp",
+      logoAlt: "G-TEC Education Official Partner Logo",
+      summary:
+        "Through our official academic tie-up with G-TEC Education, learners in Dubai benefit from structured career curricula, hands-on industry labs, and recognised certification pathways.",
+      highlights: [
+        "Industry-aligned IT, AI, Data & Accounting curricula",
+        "Structured assessment & certification pathways",
+        "Designed for UAE professionals & career switchers",
+      ],
+      ctaLabel: "Explore Aligned Courses",
+      ctaHref: "/services/professional-corporate-ai",
+    },
+  ],
 } as const;
